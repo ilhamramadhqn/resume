@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('title', 'Resume PDF')
+@section('content')
+<div class="mb-7"><p class="eyebrow">Document</p><h1 class="text-3xl font-black tracking-tight">Resume PDF</h1><p class="mt-2 text-sm text-muted">Replace the file served by every Download CV button.</p></div>
+<div class="grid max-w-4xl gap-6 md:grid-cols-[1fr_.7fr]"><form action="{{ route('admin.resume.update') }}" method="POST" enctype="multipart/form-data" class="surface rounded-3xl p-6 sm:p-8">@csrf @method('PUT')<label class="form-label" for="resume_pdf">New PDF file</label><input id="resume_pdf" name="resume_pdf" type="file" accept="application/pdf" class="form-input" required><p class="mt-3 text-xs leading-6 text-muted">PDF only, maximum 10 MB. Uploading replaces the current public resume.</p><button type="submit" class="btn-primary mt-7">Upload resume</button></form><div class="project-placeholder rounded-3xl border border-accent/15 p-6"><p class="text-xs font-bold uppercase tracking-[.15em] text-accent">Current file</p>@if($resumePath)<p class="mt-4 break-all text-sm font-semibold">{{ $resumePath }}</p><a href="{{ route('resume.download') }}" target="_blank" class="btn-secondary mt-6 !px-4 !py-2 text-xs">Test download ↗</a>@else<p class="mt-4 text-sm text-muted">No resume uploaded yet.</p>@endif</div></div>
+@endsection

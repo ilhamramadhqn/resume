@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Segoe UI', Inter, ui-sans-serif, system-ui, sans-serif;
+    --color-accent: #b6f23d;
+    --color-ink: #070a08;
+}
+
+@layer base {
+    :root {
+        color-scheme: dark;
+        --page: #070a08;
+        --surface: #0d120f;
+        --surface-soft: #131a15;
+        --line: #273229;
+        --text: #f0f5ef;
+        --muted: #9aa79d;
+        --accent: #b6f23d;
+        --accent-ink: #111a08;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--page); color: var(--text); }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+    .container-site { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+    .surface { background: var(--surface); border: 1px solid var(--line); }
+    .surface-soft { background: var(--surface-soft); border: 1px solid var(--line); }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .border-subtle { border-color: var(--line); }
+    .eyebrow { @apply mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em]; color: var(--accent); }
+    .eyebrow::before { content: ''; @apply h-px w-8; background: var(--accent); }
+    .display-title { @apply text-4xl font-black leading-[0.98] tracking-[-0.045em] sm:text-5xl lg:text-7xl; }
+    .section-title { @apply text-3xl font-black tracking-[-0.035em] sm:text-4xl lg:text-5xl; }
+    .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition duration-300 hover:-translate-y-0.5; background: var(--accent); color: var(--accent-ink); box-shadow: 0 14px 38px rgba(182, 242, 61, .16); }
+    .btn-primary:hover { box-shadow: 0 18px 48px rgba(182, 242, 61, .25); }
+    .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3.5 text-sm font-bold transition duration-300 hover:-translate-y-0.5; border-color: var(--line); background: var(--surface); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .tag { @apply inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold; border-color: var(--line); background: rgba(255,255,255,.02); color: var(--muted); }
+    .nav-link { @apply relative py-2 text-sm font-semibold transition; color: var(--muted); }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active::after { content: ''; @apply absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full; background: var(--accent); }
+    .form-label { @apply mb-2 block text-sm font-semibold; color: var(--text); }
+    .form-input { @apply w-full rounded-2xl border px-4 py-3.5 text-sm outline-none transition placeholder:text-zinc-600 focus:ring-2; border-color: var(--line); background: var(--surface-soft); color: var(--text); --tw-ring-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+    .form-input:focus { border-color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .project-placeholder { background: radial-gradient(circle at 78% 20%, rgba(182,242,61,.25), transparent 28%), linear-gradient(145deg, #16231a, #0b0f0c 70%); }
+    .prose-resume p { @apply mb-5 leading-8; color: var(--muted); }
+    .prose-resume li { @apply mb-3 leading-7; color: var(--muted); }
+    .admin-link { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition; color: var(--muted); }
+    .admin-link:hover, .admin-link.active { background: var(--surface-soft); color: var(--text); }
+    .sortable-ghost { opacity: .35; background: rgba(182, 242, 61, .08); }
+    .sortable-chosen { box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+    .crop-dialog::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); }
+    .cropper-view-box, .cropper-face { border-radius: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+}

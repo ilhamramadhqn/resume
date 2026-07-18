@@ -1,0 +1,175 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\ContactMessage;
+use App\Models\Experience;
+use App\Models\Project;
+use App\Models\ProjectImage;
+use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class PortfolioWebsiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
+
+    public function test_public_resume_pages_are_available(): void
+    {
+        foreach (['/', '/about', '/experience', '/portfolio', '/skills', '/certificates', '/contact'] as $uri) {
+            $this->get($uri)->assertOk();
+        }
+
+        $project = Project::query()->firstOrFail();
+        $this->get(route('portfolio.show', $project))->assertOk()->assertSee($project->name);
+    }
+
+    public function test_resume_can_be_downloaded(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('resume/test.pdf', '%PDF test');
+        Setting::put('resume_pdf_path', 'resume/test.pdf', 'file', 'resume');
+
+        $this->get(route('resume.download'))->assertDownload('CV-Ilham-Ramadhan.pdf');
+    }
+
+    public function test_contact_form_validates_and_sends_mail(): void
+    {
+        Mail::fake();
+
+        $this->post(route('contact.store'), [
+            'name' => 'Potential Client',
+            'email' => 'client@example.com',
+            'subject' => 'Project collaboration',
+            'message' => 'I would like to discuss a web application project.',
+        ])->assertSessionHasNoErrors()->assertSessionHas('success');
+
+        Mail::assertSent(ContactMessage::class, fn (ContactMessage $mail) => $mail->data['email'] === 'client@example.com');
+    }
+
+    public function test_admin_routes_require_authentication_and_admin_role(): void
+    {
+        $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+
+        $nonAdmin = User::factory()->create(['is_admin' => false]);
+        $this->actingAs($nonAdmin)->get(route('admin.dashboard'))->assertForbidden();
+    }
+
+    public function test_admin_can_create_a_skill(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+
+        $this->actingAs($admin)->post(route('admin.skills.store'), [
+            'name' => 'Redis',
+            'category' => 'database',
+            'level' => 'Intermediate',
+            'sort_order' => 99,
+            'is_published' => 1,
+        ])->assertRedirect(route('admin.skills.index'));
+
+        $this->assertDatabaseHas('skills', ['name' => 'Redis', 'category' => 'database']);
+    }
+
+    public function test_non_current_experience_requires_an_end_date_and_supports_internship_type(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+        $payload = [
+            'company' => 'Example Studio',
+            'location' => 'Bandung',
+            'position' => 'Developer Intern',
+            'employment_type' => 'Internship',
+            'start_date' => '2025-01-01',
+            'description' => "Built internal tools.\nSupported quality assurance.",
+            'sort_order' => 10,
+            'is_published' => 1,
+        ];
+
+        $this->actingAs($admin)->post(route('admin.experiences.store'), $payload)
+            ->assertSessionHasErrors('end_date');
+
+        $this->actingAs($admin)->post(route('admin.experiences.store'), $payload + ['end_date' => '2025-06-01'])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.experiences.index'));
+
+        $this->assertDatabaseHas('experiences', [
+            'company' => 'Example Studio',
+            'employment_type' => 'Internship',
+            'end_date' => '2025-06-01 00:00:00',
+            'is_current' => false,
+        ]);
+    }
+
+    public function test_admin_can_reorder_experiences(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+        $experiences = Experience::query()->orderBy('sort_order')->get()->reverse()->values();
+        $items = $experiences->map(fn (Experience $experience, int $index) => [
+            'id' => $experience->id,
+            'sort_order' => $index + 1,
+        ])->all();
+
+        $this->actingAs($admin)
+            ->putJson(route('admin.sort-order.update', 'experiences'), ['items' => $items])
+            ->assertOk()
+            ->assertJson(['message' => 'Order saved.']);
+
+        $this->assertSame($experiences->first()->id, Experience::query()->orderBy('sort_order')->value('id'));
+    }
+
+    public function test_admin_can_reorder_project_gallery_images(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+        $project = Project::query()->firstOrFail();
+        $images = collect([
+            ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/one.webp', 'sort_order' => 1]),
+            ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/two.webp', 'sort_order' => 2]),
+            ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/three.webp', 'sort_order' => 3]),
+        ])->reverse()->values();
+        $items = $images->map(fn (ProjectImage $image, int $index) => [
+            'id' => $image->id,
+            'sort_order' => $index + 1,
+        ])->all();
+
+        $this->actingAs($admin)
+            ->putJson(route('admin.projects.images.sort-order', $project), ['items' => $items])
+            ->assertOk()
+            ->assertJson(['message' => 'Gallery order saved.']);
+
+        $this->assertSame($images->first()->id, $project->images()->orderBy('sort_order')->value('id'));
+    }
+
+    public function test_all_admin_image_fields_use_the_crop_workflow(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+        $project = Project::query()->firstOrFail();
+
+        $this->actingAs($admin)->get(route('admin.profile.edit'))
+            ->assertOk()
+            ->assertSee('data-crop-aspect="0.8"', false)
+            ->assertSee('data-crop-width="800"', false)
+            ->assertSee('data-crop-height="1000"', false);
+
+        $this->actingAs($admin)->get(route('admin.certificates.create'))
+            ->assertOk()
+            ->assertSee('data-crop-input', false)
+            ->assertSee('data-crop-aspect="1.6"', false);
+
+        $this->actingAs($admin)->get(route('admin.projects.edit', $project))
+            ->assertOk()
+            ->assertSee('data-crop-title="Crop project thumbnail"', false);
+
+        $this->actingAs($admin)->get(route('admin.projects.images.index', $project))
+            ->assertOk()
+            ->assertSee('data-crop-title="Crop gallery screenshot"', false)
+            ->assertSee('data-sortable', false);
+    }
+}
