@@ -8,6 +8,7 @@ A database-driven personal resume, CV, and portfolio website built with Laravel 
 - Dark-first responsive UI, subtle scroll reveals, semantic markup, canonical/OG metadata, and Person JSON-LD
 - MySQL-backed profile, experience, education, skill, certificate, project, gallery, social-link, and setting data
 - Admin authentication and admin-only middleware
+- Account security page for changing the admin password and signing out other sessions
 - CRUD workflows with Form Request validation
 - Interactive crop workflow for every admin image upload, using the same 4:5 or 16:10 ratio as the public website
 - Drag-and-drop display ordering for admin content tables, portfolio cards, and project gallery screenshots
@@ -45,7 +46,7 @@ Open `http://127.0.0.1:8000`. The admin login is at `/admin/login`.
 Seeded development credentials are read from:
 
 ```dotenv
-ADMIN_EMAIL=ilhamramadhqn@gmail.com
+ADMIN_EMAIL=your-admin@example.com
 ADMIN_PASSWORD=ChangeMe123!
 ```
 
@@ -63,6 +64,7 @@ The admin navigation provides dedicated sections for:
 - Portfolio projects, thumbnails, technology stacks, and galleries
 - Social links
 - Public Resume PDF
+- Account security and admin password
 
 Uploaded files use Laravel's `public` disk. The web server therefore needs the `public/storage` symlink created by `php artisan storage:link`.
 

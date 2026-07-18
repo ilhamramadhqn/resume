@@ -33,6 +33,20 @@ class PortfolioWebsiteTest extends TestCase
         $this->get(route('portfolio.show', $project))->assertOk()->assertSee($project->name);
     }
 
+    public function test_experience_page_clearly_distinguishes_role_types_and_periods(): void
+    {
+        $response = $this->get(route('experience'));
+
+        $response->assertOk()
+            ->assertSee('Career overview')
+            ->assertSee('Professional roles')
+            ->assertSee('Internships')
+            ->assertSee('Professional role')
+            ->assertSee('Internship')
+            ->assertSee('Key responsibilities')
+            ->assertSee('Present');
+    }
+
     public function test_resume_can_be_downloaded(): void
     {
         Storage::fake('public');
@@ -171,5 +185,26 @@ class PortfolioWebsiteTest extends TestCase
             ->assertOk()
             ->assertSee('data-crop-title="Crop gallery screenshot"', false)
             ->assertSee('data-sortable', false);
+    }
+
+    public function test_responsive_navigation_and_admin_mobile_cards_are_rendered(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Skip to content')
+            ->assertSee('data-menu-backdrop', false)
+            ->assertSee('data-mobile-menu', false);
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('data-dirty-form', false)
+            ->assertSee('data-form-status', false);
+
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+
+        $this->actingAs($admin)->get(route('admin.experiences.index'))
+            ->assertOk()
+            ->assertSee('mobile-admin-card', false)
+            ->assertSee('data-drag-handle', false);
     }
 }

@@ -45,7 +45,7 @@
 <section class="border-y border-subtle bg-white/[.015]">
     <div class="container-site grid grid-cols-2 divide-x divide-y divide-subtle sm:grid-cols-4 sm:divide-y-0">
         @foreach([['6+', 'Years building'], ['4', 'Work experiences'], ['3', 'Featured projects'], ['2', 'Academic degrees']] as [$value, $label])
-            <div class="px-5 py-8 text-center sm:py-10"><p class="text-3xl font-black tracking-tight text-accent">{{ $value }}</p><p class="mt-2 text-xs font-semibold uppercase tracking-[.14em] text-muted">{{ $label }}</p></div>
+            <div class="px-4 py-7 text-center transition hover:bg-white/[.02] sm:px-5 sm:py-10"><p class="text-3xl font-black tracking-tight text-accent">{{ $value }}</p><p class="mt-2 text-[10px] font-semibold uppercase tracking-[.14em] text-muted sm:text-xs">{{ $label }}</p></div>
         @endforeach
     </div>
 </section>
@@ -65,7 +65,7 @@
         <div class="reveal"><p class="eyebrow">Experience</p><h2 class="section-title">From ideas to stable production systems.</h2><p class="mt-6 max-w-md leading-8 text-muted">I work across the product lifecycle—from understanding business requirements and structuring data to implementation, testing, deployment, and maintenance.</p><a href="{{ route('experience') }}" class="btn-secondary mt-8">Full experience <span>↗</span></a></div>
         <div class="divide-y divide-subtle border-y border-subtle">
             @foreach($latestExperiences as $experience)
-                <article class="grid gap-3 py-7 sm:grid-cols-[1fr_auto] sm:items-start reveal">
+                <article class="-mx-4 grid gap-3 rounded-2xl px-4 py-7 transition hover:bg-white/[.025] sm:grid-cols-[1fr_auto] sm:items-start reveal">
                     <div><p class="text-xs font-bold uppercase tracking-[.16em] text-accent">{{ $experience->company }}</p><h3 class="mt-2 text-xl font-black tracking-tight">{{ $experience->position }}</h3><p class="mt-2 text-sm text-muted">{{ $experience->employment_type }} · {{ $experience->location }}</p></div>
                     <p class="text-sm font-semibold text-muted">{{ $experience->start_date->format('M Y') }} — {{ $experience->is_current ? 'Present' : $experience->end_date?->format('M Y') }}</p>
                 </article>
@@ -79,7 +79,7 @@
         <div class="reveal"><p class="eyebrow">Capabilities</p><h2 class="section-title">A practical full-stack toolkit.</h2><p class="mt-6 leading-8 text-muted">Technologies I use to create, ship, and maintain web applications.</p></div>
         <div class="grid gap-4 sm:grid-cols-2">
             @foreach(['programming_language' => 'Languages', 'framework' => 'Frameworks', 'database' => 'Databases', 'tool' => 'Tools'] as $key => $label)
-                <div class="surface rounded-3xl p-6 reveal"><p class="mb-5 text-xs font-bold uppercase tracking-[.18em] text-accent">{{ $label }}</p><div class="flex flex-wrap gap-2">@foreach($skillGroups->get($key, []) as $skill)<span class="tag">{{ $skill->name }}</span>@endforeach</div></div>
+                <div class="surface surface-hover rounded-3xl p-6 reveal"><p class="mb-5 text-xs font-bold uppercase tracking-[.18em] text-accent">{{ $label }}</p><div class="flex flex-wrap gap-2">@foreach($skillGroups->get($key, []) as $skill)<span class="tag">{{ $skill->name }}</span>@endforeach</div></div>
             @endforeach
         </div>
     </div>

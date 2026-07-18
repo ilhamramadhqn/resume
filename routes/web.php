@@ -26,6 +26,10 @@ Route::middleware('guest')->group(function () {
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/account', [Admin\AccountController::class, 'edit'])->name('account.edit');
+    Route::put('/account/password', [Admin\AccountController::class, 'updatePassword'])
+        ->middleware('throttle:5,1')
+        ->name('account.password.update');
     Route::get('/profile', [Admin\ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [Admin\ProfileController::class, 'update'])->name('profile.update');
     Route::get('/resume', [Admin\ResumeController::class, 'edit'])->name('resume.edit');

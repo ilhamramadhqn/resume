@@ -14,7 +14,7 @@
 @php($sortStart = ($projects->currentPage() - 1) * $projects->perPage())
 <div class="grid gap-5 xl:grid-cols-2" data-sortable data-sort-url="{{ route('admin.sort-order.update', 'projects') }}" data-sort-start="{{ $sortStart }}">
     @forelse($projects as $project)
-        <article class="surface relative flex flex-col gap-5 rounded-3xl p-5 sm:flex-row" data-sort-row data-id="{{ $project->getKey() }}">
+        <article class="surface surface-hover relative flex flex-col gap-5 rounded-3xl p-5 sm:flex-row" data-sort-row data-id="{{ $project->getKey() }}">
             <button type="button" data-drag-handle class="absolute right-4 top-4 z-10 inline-grid size-9 cursor-grab place-items-center rounded-xl border border-subtle bg-[#0d120f]/90 text-muted backdrop-blur hover:border-accent hover:text-accent active:cursor-grabbing" aria-label="Drag to reorder {{ $project->name }}">
                 <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg>
             </button>

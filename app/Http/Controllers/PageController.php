@@ -32,8 +32,19 @@ class PageController extends Controller
 
     public function experience(): View
     {
+        $experiences = Experience::published()->orderBy('sort_order')->get();
+        $internshipCount = $experiences
+            ->filter(fn (Experience $experience) => strcasecmp((string) $experience->employment_type, 'Internship') === 0)
+            ->count();
+
         return view('pages.experience', $this->common() + [
-            'experiences' => Experience::published()->orderBy('sort_order')->get(),
+            'experiences' => $experiences,
+            'experienceStats' => [
+                'total' => $experiences->count(),
+                'professional' => $experiences->count() - $internshipCount,
+                'internships' => $internshipCount,
+                'current' => $experiences->where('is_current', true)->count(),
+            ],
         ]);
     }
 

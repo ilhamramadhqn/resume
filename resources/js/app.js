@@ -5,11 +5,81 @@ import Sortable from 'sortablejs';
 
 document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.querySelector('[data-mobile-menu]');
-    document.querySelectorAll('[data-menu-toggle]').forEach((menuButton) => menuButton.addEventListener('click', () => {
-        const willOpen = mobileMenu?.classList.contains('hidden');
-        document.querySelectorAll('[data-menu-toggle]').forEach((button) => button.setAttribute('aria-expanded', String(willOpen)));
-        mobileMenu?.classList.toggle('hidden');
-    }));
+    const menuBackdrop = document.querySelector('[data-menu-backdrop]');
+    const menuButtons = document.querySelectorAll('[data-menu-toggle]');
+
+    const setMenuOpen = (isOpen) => {
+        if (!mobileMenu) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        menuBackdrop?.classList.toggle('hidden', !isOpen);
+        document.body.classList.toggle('menu-open', isOpen);
+        menuButtons.forEach((button) => {
+            button.setAttribute('aria-expanded', String(isOpen));
+            button.querySelector('[data-menu-open-icon]')?.classList.toggle('hidden', isOpen);
+            button.querySelector('[data-menu-close-icon]')?.classList.toggle('hidden', !isOpen);
+            if (button.hasAttribute('aria-label') && button.querySelector('[data-menu-open-icon]')) {
+                button.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+            }
+        });
+    };
+
+    menuButtons.forEach((button) => button.addEventListener('click', () => setMenuOpen(mobileMenu?.classList.contains('hidden'))));
+    menuBackdrop?.addEventListener('click', () => setMenuOpen(false));
+    mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) setMenuOpen(false);
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) setMenuOpen(false);
+    });
+    window.addEventListener('pageshow', () => {
+        document.querySelectorAll('form[data-dirty-form] [type="submit"][disabled]').forEach((button) => {
+            button.disabled = false;
+            if (button.dataset.originalText) button.textContent = button.dataset.originalText;
+        });
+    });
+
+    document.querySelectorAll('[data-toast]').forEach((toast) => {
+        toast.querySelector('[data-toast-dismiss]')?.addEventListener('click', () => toast.remove());
+    });
+
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        if (!input) return;
+        button.addEventListener('click', () => {
+            const willShow = input.type === 'password';
+            input.type = willShow ? 'text' : 'password';
+            button.textContent = willShow ? 'Hide' : 'Show';
+            button.setAttribute('aria-pressed', String(willShow));
+        });
+    });
+
+    document.querySelectorAll('form[data-dirty-form]').forEach((form) => {
+        const status = form.querySelector('[data-form-status]');
+        const submitButton = form.querySelector('[type="submit"]');
+        let isDirty = false;
+
+        const markDirty = () => {
+            if (isDirty) return;
+            isDirty = true;
+            if (status) {
+                status.textContent = form.dataset.dirtyStatus || 'You have unsaved changes.';
+                status.classList.add('text-accent');
+            }
+        };
+
+        form.addEventListener('input', markDirty);
+        form.addEventListener('change', markDirty);
+        form.addEventListener('submit', () => {
+            isDirty = false;
+            if (status) status.textContent = form.dataset.submitStatus || 'Saving changes...';
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.dataset.originalText = submitButton.textContent;
+                submitButton.textContent = form.dataset.submitLabel || 'Saving...';
+            }
+        });
+    });
 
     const reveal = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {

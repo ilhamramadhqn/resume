@@ -12,7 +12,7 @@
 </div>
 
 <div class="grid gap-6 xl:grid-cols-[360px_1fr]">
-    <form action="{{ route('admin.projects.images.store', $project) }}" method="POST" enctype="multipart/form-data" class="surface h-fit rounded-3xl p-6">
+    <form action="{{ route('admin.projects.images.store', $project) }}" method="POST" enctype="multipart/form-data" class="surface h-fit rounded-3xl p-6" data-dirty-form data-submit-label="Uploading...">
         @csrf
         <h2 class="text-lg font-black">Add screenshot</h2>
         <div class="mt-6 space-y-5">
@@ -38,7 +38,7 @@
                 <button type="button" data-drag-handle class="absolute right-3 top-3 z-10 cursor-grab rounded-xl border border-white/15 bg-black/75 px-3 py-2 text-xs font-black text-white backdrop-blur active:cursor-grabbing" aria-label="Drag to reorder {{ $image->caption ?: 'gallery image' }}">&#8942;&#8942; Drag</button>
                 <img id="gallery-preview-{{ $image->id }}" src="{{ Storage::url($image->image_path) }}" alt="{{ $image->caption }}" class="aspect-[16/10] w-full object-cover">
 
-                <form action="{{ route('admin.projects.images.update', [$project, $image]) }}" method="POST" enctype="multipart/form-data" class="space-y-3 p-4">
+                <form action="{{ route('admin.projects.images.update', [$project, $image]) }}" method="POST" enctype="multipart/form-data" class="space-y-3 p-4" data-dirty-form>
                     @csrf
                     @method('PUT')
                     <input name="caption" value="{{ $image->caption }}" placeholder="Screenshot caption" class="form-input !rounded-xl !px-3 !py-2.5 text-xs">

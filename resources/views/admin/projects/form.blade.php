@@ -6,7 +6,7 @@
     <h1 class="mt-5 text-3xl font-black tracking-tight">{{ $project->exists ? 'Edit project' : 'Add project' }}</h1>
 </div>
 
-<form action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}" method="POST" enctype="multipart/form-data" class="surface max-w-6xl rounded-3xl p-6 sm:p-8">
+<form action="{{ $project->exists ? route('admin.projects.update', $project) : route('admin.projects.store') }}" method="POST" enctype="multipart/form-data" class="surface max-w-6xl rounded-3xl p-5 sm:p-8" data-dirty-form>
     @csrf
     @if($project->exists)@method('PUT')@endif
     <input type="hidden" name="sort_order" value="{{ old('sort_order', $project->sort_order ?? 0) }}">
@@ -33,13 +33,16 @@
             <p class="mt-3 text-xs text-muted">Crop ratio 16:10 to match project cards and detail pages. Output 1600&times;1000 px.</p>
         </div>
 
-        <label class="flex items-center gap-3 rounded-2xl border border-subtle p-4"><input type="checkbox" name="is_featured" value="1" class="size-4 accent-lime-400" @checked(old('is_featured', $project->is_featured))><span class="text-sm font-semibold">Featured on homepage</span></label>
-        <label class="flex items-center gap-3 rounded-2xl border border-subtle p-4"><input type="checkbox" name="is_published" value="1" class="size-4 accent-lime-400" @checked(old('is_published', $project->exists ? $project->is_published : true))><span class="text-sm font-semibold">Published</span></label>
+        <label class="check-card"><input type="checkbox" name="is_featured" value="1" class="mt-0.5 size-4 accent-lime-400" @checked(old('is_featured', $project->is_featured))><span><span class="block text-sm font-semibold">Featured on homepage</span><span class="mt-1 block text-xs text-muted">Show this project in the selected work section.</span></span></label>
+        <label class="check-card"><input type="checkbox" name="is_published" value="1" class="mt-0.5 size-4 accent-lime-400" @checked(old('is_published', $project->exists ? $project->is_published : true))><span><span class="block text-sm font-semibold">Published</span><span class="mt-1 block text-xs text-muted">Make this project visible on the public website.</span></span></label>
     </div>
 
-    <div class="mt-8 flex flex-wrap gap-3">
-        <button class="btn-primary" type="submit">{{ $project->exists ? 'Save changes' : 'Create project' }}</button>
-        @if($project->exists)<a href="{{ route('admin.projects.images.index', $project) }}" class="btn-secondary">Manage gallery</a>@endif
+    <div class="admin-form-actions">
+        <p data-form-status class="admin-form-status" aria-live="polite">Project changes are saved only after submission.</p>
+        <div class="flex flex-wrap gap-3">
+            @if($project->exists)<a href="{{ route('admin.projects.images.index', $project) }}" class="btn-secondary !px-5 !py-3">Manage gallery</a>@endif
+            <button class="btn-primary !px-5 !py-3" type="submit">{{ $project->exists ? 'Save changes' : 'Create project' }}</button>
+        </div>
     </div>
 </form>
 @endsection
