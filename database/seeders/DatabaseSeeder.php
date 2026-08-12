@@ -13,8 +13,11 @@ use App\Models\SocialLink;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 
+/**
+ * Snapshot of the live content, generated from the database.
+ * Every write is updateOrCreate, so re-running never duplicates rows.
+ */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -32,135 +35,364 @@ class DatabaseSeeder extends Seeder
             'about' => 'I am an Information Systems graduate from Institut Digital Ekonomi LPKIA (GPA 3.59) and an Informatics graduate from Institut Teknologi Nasional Bandung (GPA 3.52). I enjoy learning new things, taking on technical challenges, and collaborating with teams to solve real business problems. My professional focus is programming, application development, system architecture, and dependable project delivery.',
             'phone' => '+62 898 8401 498',
             'location' => 'Kabupaten Bandung, Indonesia',
+            'birth_place' => 'Bandung',
+            'profile_photo' => 'profile/NIcJLH7AlaZv4X02oTMkyQjrrboPYYGWVLeciEbP.png',
             'seo_description' => 'Portfolio of Ilham Ramadhan, an IT Developer and Full-Stack Developer based in Bandung, Indonesia.',
             'available_for_work' => true,
         ]);
 
-        $experiences = [
+        foreach ([
             [
-                'company' => 'PT. Hardan Teknologi Integra', 'location' => 'Bandung, Indonesia', 'position' => 'IT Developer', 'employment_type' => 'Full-time',
-                'start_date' => '2023-09-01', 'end_date' => null, 'is_current' => true, 'sort_order' => 1,
+                'company' => 'PT. Hardan Teknologi Integra',
+                'location' => 'Bandung, Indonesia',
+                'position' => 'IT Developer',
+                'employment_type' => 'Full-time',
+                'start_date' => '2023-09-01',
+                'end_date' => null,
+                'is_current' => true,
                 'description' => [
                     'Develop and maintain full-stack web applications for shipping management, shipbuilding management, and cooperative systems using CodeIgniter.',
                     'Design and implement end-to-end modules based on client business requirements, from database design to frontend delivery.',
                     'Translate client customization requests into scalable technical solutions and propose system improvements.',
                     'Perform bug fixing, debugging, performance optimization, estimation, planning, quality testing, deployment, and production maintenance.',
                 ],
+                'sort_order' => 1,
+                'is_published' => true,
             ],
             [
-                'company' => 'CV. Tirta Haderi', 'location' => 'Bandung, Indonesia', 'position' => 'Full-Stack Developer', 'employment_type' => 'Part-time',
-                'start_date' => '2022-01-01', 'end_date' => '2023-02-01', 'is_current' => false, 'sort_order' => 2,
+                'company' => 'CV. Tirta Haderi',
+                'location' => 'Bandung, Indonesia',
+                'position' => 'Full-Stack Developer',
+                'employment_type' => 'Part-time',
+                'start_date' => '2022-01-01',
+                'end_date' => '2023-02-01',
+                'is_current' => false,
                 'description' => [
                     'Developed a blog feature with dynamic site rendering to improve web performance.',
                     'Configured frontend reporting and monitoring to improve website quality.',
                     'Created promotional content for social media and e-commerce channels.',
                     'Proposed solutions to identified business problems and coordinated quality testing activities.',
                 ],
+                'sort_order' => 2,
+                'is_published' => true,
             ],
             [
-                'company' => 'PT Pos Indonesia (Persero)', 'location' => 'Bandung, Indonesia', 'position' => 'Web Platform Engineer', 'employment_type' => 'Internship',
-                'start_date' => '2020-02-01', 'end_date' => '2020-04-01', 'is_current' => false, 'sort_order' => 3,
+                'company' => 'PT Pos Indonesia (Persero)',
+                'location' => 'Bandung, Indonesia',
+                'position' => 'Web Platform Engineer',
+                'employment_type' => 'Internship',
+                'start_date' => '2020-02-01',
+                'end_date' => '2020-04-01',
+                'is_current' => false,
                 'description' => [
                     'Entered employee assessment data and reported data-entry error records.',
                     'Assisted with prospective employee assessments.',
                     'Monitored and inspected the company application and proposed corrective improvements.',
                 ],
+                'sort_order' => 3,
+                'is_published' => true,
             ],
             [
-                'company' => 'Bandung Creative Hub', 'location' => 'Bandung, Indonesia', 'position' => 'Full-Stack Developer', 'employment_type' => 'Internship',
-                'start_date' => '2019-09-01', 'end_date' => '2019-11-01', 'is_current' => false, 'sort_order' => 4,
+                'company' => 'Bandung Creative Hub',
+                'location' => 'Bandung, Indonesia',
+                'position' => 'Full-Stack Developer',
+                'employment_type' => 'Internship',
+                'start_date' => '2019-09-01',
+                'end_date' => '2019-11-01',
+                'is_current' => false,
                 'description' => [
                     'Helped brainstorm, design, develop, test, deploy, and launch backend features for a scheduling information system across four teams.',
                     'Assisted software testing and maintained SQL stored procedures.',
                     'Wrote technical content for the company website.',
                 ],
+                'sort_order' => 4,
+                'is_published' => true,
             ],
-        ];
-        foreach ($experiences as $experience) {
-            Experience::query()->updateOrCreate(['company' => $experience['company'], 'position' => $experience['position']], $experience + ['is_published' => true]);
+        ] as $row) {
+            Experience::query()->updateOrCreate(
+                ['company' => $row['company'], 'position' => $row['position']],
+                $row,
+            );
         }
 
-        $educations = [
-            ['institution' => 'Institut Teknologi Nasional', 'location' => 'Bandung, Indonesia', 'degree' => 'Bachelor', 'field_of_study' => 'Informatics', 'start_year' => 2021, 'end_year' => 2024, 'gpa' => 3.52, 'coursework' => ['Algorithms', 'Machine Learning', 'Data Mining', 'Data Science'], 'sort_order' => 1],
-            ['institution' => 'Institut Digital Ekonomi LPKIA', 'location' => 'Bandung, Indonesia', 'degree' => 'Diploma', 'field_of_study' => 'Information Systems', 'start_year' => 2017, 'end_year' => 2020, 'gpa' => 3.59, 'coursework' => ['Algorithms', 'Data Structures', 'Clean Code & Design Pattern', 'Object-Oriented Programming', 'Database'], 'sort_order' => 2],
-            ['institution' => 'SMA Negeri 1 Majalaya', 'location' => 'Kabupaten Bandung, Indonesia', 'degree' => 'High School', 'field_of_study' => 'Mathematics and Natural Sciences', 'start_year' => 2014, 'end_year' => 2017, 'gpa' => null, 'coursework' => ['Mathematics', 'Physics', 'Chemistry', 'Biology'], 'sort_order' => 3],
-        ];
-        foreach ($educations as $education) {
-            Education::query()->updateOrCreate(['institution' => $education['institution']], $education + ['is_published' => true]);
-        }
-
-        $skills = [
-            'programming_language' => ['PHP', 'JavaScript', 'HTML', 'CSS'],
-            'framework' => ['Laravel', 'CodeIgniter', 'Node.js', 'Express.js'],
-            'database' => ['MySQL', 'SQL'],
-            'tool' => ['Git', 'Docker', 'Termius', 'Navicat', 'IBM Rational Rose', 'Microsoft Office', 'Adobe', 'CorelDRAW'],
-        ];
-        $skillOrder = 1;
-        foreach ($skills as $category => $names) {
-            foreach ($names as $name) {
-                Skill::query()->updateOrCreate(['name' => $name, 'category' => $category], [
-                    'level' => in_array($name, ['PHP', 'JavaScript', 'HTML', 'CSS']) ? 'Advanced' : null,
-                    'sort_order' => $skillOrder++, 'is_published' => true,
-                ]);
-            }
-        }
-
-        $certificates = [
-            ['name' => 'TOEFL', 'issuer' => 'English Proficiency Certification'],
-            ['name' => 'TOEIC', 'issuer' => 'English Proficiency Certification'],
-            ['name' => 'Database Administration Fundamentals', 'issuer' => 'Microsoft'],
-            ['name' => 'MikroTik Certified Network Associate (MTCNA)', 'issuer' => 'MikroTik'],
-            ['name' => 'Java Programming Fundamentals', 'issuer' => 'Oracle'],
-            ['name' => 'Pelatihan Peningkatan Kemampuan Kewirausahaan Pemuda Tingkat Provinsi Jawa Barat', 'issuer' => 'DISPORA Jawa Barat'],
-        ];
-        foreach ($certificates as $index => $certificate) {
-            Certificate::query()->updateOrCreate(['name' => $certificate['name']], $certificate + ['sort_order' => $index + 1, 'is_published' => true]);
-        }
-
-        $projects = [
+        foreach ([
             [
-                'name' => 'Company Apps Management & E-commerce', 'slug' => 'company-apps-management-ecommerce', 'company' => 'CV. Arsa Samudra Pratama', 'role' => 'Full-Stack Developer', 'completed_at' => '2025-04-01',
-                'short_description' => 'An integrated ERP, PMO, warehouse, finance, and e-commerce ecosystem supporting operations across multiple departments.',
-                'description' => [
-                    'Designed and developed an integrated ERP system covering item management, stock movements, transfers, returns, stock opname, procurement, and warehouse workflows.',
-                    'Implemented finance modules for accounts receivable, accounts payable, invoice management, and financial reporting.',
-                    'Built a PMO application for project planning, task tracking, and operational monitoring.',
-                    'Developed the Latela e-commerce platform with product, order, payment, and customer management, then handled deployment, maintenance, and database optimization.',
+                'institution' => 'Institut Teknologi Nasional',
+                'location' => 'Bandung, Indonesia',
+                'degree' => 'Bachelor',
+                'field_of_study' => 'Informatics',
+                'start_year' => 2021,
+                'end_year' => 2024,
+                'gpa' => '3.52',
+                'coursework' => [
+                    'Algorithms',
+                    'Machine Learning',
+                    'Data Mining',
+                    'Data Science',
                 ],
-                'technology_stack' => ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Tailwind CSS'], 'is_featured' => true, 'sort_order' => 1,
+                'sort_order' => 1,
+                'is_published' => true,
             ],
             [
-                'name' => 'Corporate Company Website', 'slug' => 'tirta-haderi-company-website', 'company' => 'CV. Tirta Haderi', 'role' => 'Full-Stack Developer', 'completed_at' => '2022-03-01',
-                'short_description' => 'A responsive, content-managed corporate website created to strengthen the company’s digital presence.',
-                'description' => [
-                    'Designed and developed the corporate website to improve access to company information.',
-                    'Implemented responsive interfaces for desktop and mobile devices.',
-                    'Built dynamic content management features and managed deployment, maintenance, and ongoing infrastructure improvements.',
+                'institution' => 'Institut Digital Ekonomi LPKIA',
+                'location' => 'Bandung, Indonesia',
+                'degree' => 'Diploma',
+                'field_of_study' => 'Information Systems',
+                'start_year' => 2017,
+                'end_year' => 2020,
+                'gpa' => '3.59',
+                'coursework' => [
+                    'Algorithms',
+                    'Data Structures',
+                    'Clean Code & Design Pattern',
+                    'Object-Oriented Programming',
+                    'Database',
                 ],
-                'technology_stack' => ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS'], 'is_featured' => true, 'sort_order' => 2,
+                'sort_order' => 2,
+                'is_published' => true,
             ],
             [
-                'name' => 'Majalaya.id Community Website', 'slug' => 'majalaya-community-website', 'company' => 'Majalaya.id', 'role' => 'Front-End Developer', 'completed_at' => '2021-06-01',
-                'short_description' => 'A community-focused news and information portal for regional stories, public issues, and local engagement.',
-                'description' => [
-                    'Collaborated with community members and the development team to build an online news and information portal for the Majalaya region.',
-                    'Developed responsive interfaces and article presentation features for accessible content across devices.',
-                    'Contributed community-focused features supporting local news, public issues, and regional information sharing.',
+                'institution' => 'SMA Negeri 1 Majalaya',
+                'location' => 'Kabupaten Bandung, Indonesia',
+                'degree' => 'High School',
+                'field_of_study' => 'Mathematics and Natural Sciences',
+                'start_year' => 2014,
+                'end_year' => 2017,
+                'gpa' => null,
+                'coursework' => [
+                    'Mathematics',
+                    'Physics',
+                    'Chemistry',
+                    'Biology',
                 ],
-                'technology_stack' => ['JavaScript', 'HTML', 'CSS', 'Responsive Design'], 'is_featured' => true, 'sort_order' => 3,
+                'sort_order' => 3,
+                'is_published' => true,
             ],
-        ];
-        foreach ($projects as $project) {
-            Project::query()->updateOrCreate(['slug' => $project['slug']], $project + ['is_published' => true]);
+        ] as $row) {
+            Education::query()->updateOrCreate(['institution' => $row['institution']], $row);
         }
 
-        SocialLink::query()->updateOrCreate(['platform' => 'LinkedIn'], ['label' => 'ilhamramadhqn', 'url' => 'https://www.linkedin.com/in/ilhamramadhqn', 'sort_order' => 1, 'is_published' => true]);
-        SocialLink::query()->updateOrCreate(['platform' => 'GitHub'], ['label' => 'ilhamramadhqn', 'url' => 'https://github.com/ilhamramadhqn', 'sort_order' => 2, 'is_published' => true]);
+        foreach ([
+            [
+                'name' => 'PHP',
+                'category' => 'programming_language',
+                'level' => 'Advanced',
+                'sort_order' => 1,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'JavaScript',
+                'category' => 'programming_language',
+                'level' => 'Advanced',
+                'sort_order' => 2,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'HTML',
+                'category' => 'programming_language',
+                'level' => 'Advanced',
+                'sort_order' => 3,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'CSS',
+                'category' => 'programming_language',
+                'level' => 'Advanced',
+                'sort_order' => 4,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Laravel',
+                'category' => 'framework',
+                'level' => 'Advanced',
+                'sort_order' => 5,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'CodeIgniter',
+                'category' => 'framework',
+                'level' => 'Advanced',
+                'sort_order' => 6,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Node.js',
+                'category' => 'framework',
+                'level' => 'Advanced',
+                'sort_order' => 7,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Express.js',
+                'category' => 'framework',
+                'level' => 'Advanced',
+                'sort_order' => 8,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'MySQL',
+                'category' => 'database',
+                'level' => null,
+                'sort_order' => 9,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'SQLServer',
+                'category' => 'database',
+                'level' => null,
+                'sort_order' => 10,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Git',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 11,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Docker',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 12,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Termius',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 13,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Navicat',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 14,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'IBM Rational Rose',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 15,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Microsoft Office',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 16,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Adobe',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 17,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'CorelDRAW',
+                'category' => 'tool',
+                'level' => null,
+                'sort_order' => 18,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Postgree',
+                'category' => 'database',
+                'level' => null,
+                'sort_order' => 19,
+                'is_published' => true,
+            ],
+        ] as $row) {
+            Skill::query()->updateOrCreate(
+                ['name' => $row['name'], 'category' => $row['category']],
+                $row,
+            );
+        }
+
+        foreach ([
+            [
+                'name' => 'TOEFL',
+                'issuer' => 'English Proficiency Certification',
+                'issued_at' => null,
+                'credential_url' => null,
+                'image_path' => null,
+                'sort_order' => 1,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'TOEIC',
+                'issuer' => 'English Proficiency Certification',
+                'issued_at' => null,
+                'credential_url' => null,
+                'image_path' => null,
+                'sort_order' => 2,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Database Administration Fundamentals',
+                'issuer' => 'Microsoft',
+                'issued_at' => null,
+                'credential_url' => null,
+                'image_path' => null,
+                'sort_order' => 3,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'MikroTik Certified Network Associate (MTCNA)',
+                'issuer' => 'MikroTik',
+                'issued_at' => null,
+                'credential_url' => null,
+                'image_path' => null,
+                'sort_order' => 4,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Java Programming Fundamentals',
+                'issuer' => 'Oracle',
+                'issued_at' => null,
+                'credential_url' => null,
+                'image_path' => null,
+                'sort_order' => 5,
+                'is_published' => true,
+            ],
+            [
+                'name' => 'Pelatihan Peningkatan Kemampuan Kewirausahaan Pemuda Tingkat Provinsi Jawa Barat',
+                'issuer' => 'DISPORA Jawa Barat',
+                'issued_at' => null,
+                'credential_url' => null,
+                'image_path' => null,
+                'sort_order' => 6,
+                'is_published' => true,
+            ],
+        ] as $row) {
+            Certificate::query()->updateOrCreate(['name' => $row['name']], $row);
+        }
+
+        // No project rows in the source database.
+
+        foreach ([
+            [
+                'platform' => 'LinkedIn',
+                'label' => 'ilhamramadhqn',
+                'url' => 'https://www.linkedin.com/in/ilhamramadhqn',
+                'sort_order' => 1,
+                'is_published' => true,
+            ],
+            [
+                'platform' => 'GitHub',
+                'label' => 'ilhamramadhqn',
+                'url' => 'https://github.com/ilhamramadhqn',
+                'sort_order' => 2,
+                'is_published' => true,
+            ],
+        ] as $row) {
+            SocialLink::query()->updateOrCreate(['platform' => $row['platform']], $row);
+        }
+
         Setting::put('resume_pdf_path', 'resume/ilham-ramadhan-cv.pdf', 'file', 'resume');
-
-        $resumeSource = resource_path('documents/CV-Ilham-Ramadhan.pdf');
-        if (is_file($resumeSource)) {
-            Storage::disk('public')->put('resume/ilham-ramadhan-cv.pdf', file_get_contents($resumeSource));
-        }
     }
 }

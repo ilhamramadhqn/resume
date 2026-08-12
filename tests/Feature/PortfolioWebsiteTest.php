@@ -29,7 +29,7 @@ class PortfolioWebsiteTest extends TestCase
             $this->get($uri)->assertOk();
         }
 
-        $project = Project::query()->firstOrFail();
+        $project = $this->project();
         $this->get(route('portfolio.show', $project))->assertOk()->assertSee($project->name);
     }
 
@@ -142,7 +142,7 @@ class PortfolioWebsiteTest extends TestCase
     public function test_admin_can_reorder_project_gallery_images(): void
     {
         $admin = User::query()->where('is_admin', true)->firstOrFail();
-        $project = Project::query()->firstOrFail();
+        $project = $this->project();
         $images = collect([
             ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/one.webp', 'sort_order' => 1]),
             ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/two.webp', 'sort_order' => 2]),
@@ -164,7 +164,7 @@ class PortfolioWebsiteTest extends TestCase
     public function test_all_admin_image_fields_use_the_crop_workflow(): void
     {
         $admin = User::query()->where('is_admin', true)->firstOrFail();
-        $project = Project::query()->firstOrFail();
+        $project = $this->project();
 
         $this->actingAs($admin)->get(route('admin.profile.edit'))
             ->assertOk()
@@ -206,5 +206,22 @@ class PortfolioWebsiteTest extends TestCase
             ->assertOk()
             ->assertSee('mobile-admin-card', false)
             ->assertSee('data-drag-handle', false);
+    }
+
+    /** Own the fixture rather than depending on whatever the seeder happens to contain. */
+    private function project(): Project
+    {
+        return Project::query()->firstOr(fn () => Project::query()->create([
+            'name' => 'Sample Project',
+            'slug' => 'sample-project',
+            'company' => 'Internal',
+            'role' => 'Full-stack developer',
+            'short_description' => 'Fixture project used by the admin and portfolio tests.',
+            'description' => ['Built the fixture.'],
+            'technology_stack' => ['Laravel'],
+            'is_featured' => true,
+            'is_published' => true,
+            'sort_order' => 1,
+        ]));
     }
 }
