@@ -9,16 +9,20 @@ use App\Models\Profile;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\SocialLink;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
     public function home(): View
     {
+        $experiences = Experience::published()->orderBy('sort_order')->get();
+
         return view('pages.home', $this->common() + [
             'featuredProjects' => Project::published()->where('is_featured', true)->with('images')->orderBy('sort_order')->take(3)->get(),
-            'latestExperiences' => Experience::published()->orderBy('sort_order')->take(3)->get(),
+            'latestExperiences' => $experiences->take(3),
             'skillGroups' => Skill::published()->orderBy('sort_order')->get()->groupBy('category'),
+            'homeStats' => $this->homeStats($experiences),
         ]);
     }
 
@@ -82,6 +86,25 @@ class PageController extends Controller
     public function contact(): View
     {
         return view('pages.contact', $this->common());
+    }
+
+    /**
+     * Headline numbers for the homepage band, derived from published content.
+     *
+     * @param  \Illuminate\Support\Collection<int, Experience>  $experiences
+     * @return array<int, array{value: int, suffix: string, label: string}>
+     */
+    private function homeStats(Collection $experiences): array
+    {
+        $startedAt = $experiences->min('start_date');
+        $years = $startedAt ? (int) $startedAt->diffInYears(now()) : 0;
+
+        return [
+            ['value' => $years, 'suffix' => $years > 0 ? '+' : '', 'label' => 'Years building'],
+            ['value' => $experiences->count(), 'suffix' => '', 'label' => 'Work experiences'],
+            ['value' => Project::published()->count(), 'suffix' => '', 'label' => 'Published projects'],
+            ['value' => Education::published()->count(), 'suffix' => '', 'label' => 'Academic degrees'],
+        ];
     }
 
     private function common(): array

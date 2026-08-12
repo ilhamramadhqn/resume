@@ -35,7 +35,7 @@
     <div class="grid gap-5 sm:grid-cols-2" data-sortable data-sort-url="{{ route('admin.projects.images.sort-order', $project) }}" data-sort-start="0">
         @forelse($project->images as $image)
             <article class="surface relative overflow-hidden rounded-3xl" data-sort-row data-id="{{ $image->id }}">
-                <button type="button" data-drag-handle class="absolute right-3 top-3 z-10 cursor-grab rounded-xl border border-white/15 bg-black/75 px-3 py-2 text-xs font-black text-white backdrop-blur active:cursor-grabbing" aria-label="Drag to reorder {{ $image->caption ?: 'gallery image' }}">&#8942;&#8942; Drag</button>
+                <button type="button" data-drag-handle class="absolute right-3 top-3 z-10 cursor-grab rounded-xl border border-white/15 bg-[#06081a]/75 px-3 py-2 text-xs font-black text-white backdrop-blur active:cursor-grabbing" aria-label="Drag to reorder {{ $image->caption ?: 'gallery image' }}">&#8942;&#8942; Drag</button>
                 <img id="gallery-preview-{{ $image->id }}" src="{{ Storage::url($image->image_path) }}" alt="{{ $image->caption }}" class="aspect-[16/10] w-full object-cover">
 
                 <form action="{{ route('admin.projects.images.update', [$project, $image]) }}" method="POST" enctype="multipart/form-data" class="space-y-3 p-4" data-dirty-form>
@@ -51,7 +51,7 @@
                 <form action="{{ route('admin.projects.images.destroy', [$project, $image]) }}" method="POST" class="border-t border-subtle p-4 pt-3" onsubmit="return confirm('Delete this screenshot?')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="text-xs font-bold text-red-400">Delete screenshot</button>
+                    <button type="submit" class="text-xs font-bold text-danger">Delete screenshot</button>
                 </form>
             </article>
         @empty

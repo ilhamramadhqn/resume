@@ -52,7 +52,7 @@
                     @else
                         <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ $type === 'file' ? '' : $value }}" class="form-input" @if(isset($field['step'])) step="{{ $field['step'] }}" @endif @if(isset($field['accept'])) accept="{{ $field['accept'] }}" @endif @if($name === 'end_date') data-end-date @disabled($presentValue) @endif @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror @required($field['required'] ?? false)>
                     @endif
-                    @error($name)<p id="{{ $name }}-error" class="mt-2 text-xs text-red-400">{{ $message }}</p>@enderror
+                    @error($name)<p id="{{ $name }}-error" class="mt-2 text-xs text-danger">{{ $message }}</p>@enderror
                 @endif
             </div>
         @endforeach

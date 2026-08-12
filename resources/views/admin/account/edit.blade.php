@@ -33,9 +33,9 @@
                         required
                         @if($errors->has('current_password')) aria-invalid="true" aria-describedby="current-password-error" @endif
                     >
-                    <button type="button" data-password-toggle="current_password" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted transition hover:bg-white/5 hover:text-white">Show</button>
+                    <button type="button" data-password-toggle="current_password" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted transition tint-hover hover:text-accent">Show</button>
                 </div>
-                @error('current_password')<p id="current-password-error" class="mt-2 text-xs text-red-300">{{ $message }}</p>@enderror
+                @error('current_password')<p id="current-password-error" class="mt-2 text-xs text-danger">{{ $message }}</p>@enderror
             </div>
 
             <div>
@@ -51,10 +51,10 @@
                         required
                         @if($errors->has('password')) aria-invalid="true" aria-describedby="password-error password-help" @else aria-describedby="password-help" @endif
                     >
-                    <button type="button" data-password-toggle="password" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted transition hover:bg-white/5 hover:text-white">Show</button>
+                    <button type="button" data-password-toggle="password" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted transition tint-hover hover:text-accent">Show</button>
                 </div>
                 <p id="password-help" class="form-help">Use at least 12 characters with uppercase, lowercase, a number, and a symbol.</p>
-                @error('password')<p id="password-error" class="mt-2 text-xs text-red-300">{{ $message }}</p>@enderror
+                @error('password')<p id="password-error" class="mt-2 text-xs text-danger">{{ $message }}</p>@enderror
             </div>
 
             <div>
@@ -69,7 +69,7 @@
                         minlength="12"
                         required
                     >
-                    <button type="button" data-password-toggle="password_confirmation" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted transition hover:bg-white/5 hover:text-white">Show</button>
+                    <button type="button" data-password-toggle="password_confirmation" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted transition tint-hover hover:text-accent">Show</button>
                 </div>
             </div>
         </div>

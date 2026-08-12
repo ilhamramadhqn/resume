@@ -39,6 +39,34 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+    if (themeToggles.length) {
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const activeTheme = () => root.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
+
+        const syncToggles = () => {
+            const label = activeTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+            themeToggles.forEach((button) => {
+                button.setAttribute('aria-label', label);
+                button.setAttribute('title', label);
+            });
+        };
+
+        themeToggles.forEach((button) => button.addEventListener('click', () => {
+            const next = activeTheme() === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (error) { /* private mode: keep it session-only */ }
+            syncToggles();
+        }));
+
+        // Follow the OS while the visitor has not made an explicit choice.
+        prefersDark.addEventListener('change', () => {
+            if (!root.hasAttribute('data-theme')) syncToggles();
+        });
+        syncToggles();
+    }
+
     document.querySelectorAll('[data-toast]').forEach((toast) => {
         toast.querySelector('[data-toast-dismiss]')?.addEventListener('click', () => toast.remove());
     });
@@ -80,6 +108,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    const counters = document.querySelectorAll('[data-count-to]');
+    if (counters.length) {
+        // The final value is server-rendered, so if this never runs the numbers stay correct.
+        const skipMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const paint = (element, value) => {
+            element.textContent = value + (element.dataset.countSuffix || '');
+        };
+
+        const countUp = (element) => {
+            const target = Number(element.dataset.countTo) || 0;
+            if (skipMotion || target === 0) return;
+
+            const duration = 900;
+            const startedAt = performance.now();
+            const step = (now) => {
+                const progress = Math.min((now - startedAt) / duration, 1);
+                paint(element, Math.round(target * (1 - Math.pow(1 - progress, 3))));
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        };
+
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                countObserver.unobserve(entry.target);
+                countUp(entry.target);
+            });
+        }, { threshold: 0.4 });
+
+        counters.forEach((element) => countObserver.observe(element));
+    }
 
     const reveal = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {

@@ -44,6 +44,7 @@
             <a href="{{ route('admin.profile.edit') }}" class="btn-secondary justify-between !rounded-xl !px-4 !py-3">Edit profile <span>&nearr;</span></a>
             <a href="{{ route('admin.resume.edit') }}" class="btn-secondary justify-between !rounded-xl !px-4 !py-3">Replace resume <span>&nearr;</span></a>
             <a href="{{ route('admin.projects.create') }}" class="btn-secondary justify-between !rounded-xl !px-4 !py-3">New project <span>&nearr;</span></a>
+            <a href="{{ route('admin.settings.edit') }}" class="btn-secondary justify-between !rounded-xl !px-4 !py-3">Application settings <span>&nearr;</span></a>
         </div>
     </section>
 </div>

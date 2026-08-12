@@ -3,7 +3,7 @@
 @section('description', 'Programming languages, frameworks, databases, and developer tools used by Ilham Ramadhan.')
 @section('content')
 <x-page-heading eyebrow="Skills" title="Tools chosen for useful, maintainable software." description="A practical toolkit shaped by full-stack application development, operations, deployment, and continuous improvement." />
-<section class="container-site pb-24">
+<section class="container-site pb-14">
     @php($categories = ['programming_language' => ['Programming Languages', 'Code that powers interfaces, APIs, and business logic.', '01'], 'framework' => ['Frameworks', 'Productive foundations for structured application delivery.', '02'], 'database' => ['Databases', 'Reliable storage and querying for operational data.', '03'], 'tool' => ['Tools & Software', 'Daily tools for collaboration, deployment, design, and maintenance.', '04']])
     <div class="grid gap-6 lg:grid-cols-2">
         @foreach($categories as $key => [$label, $copy, $number])

@@ -7,8 +7,10 @@
 
 @theme {
     --font-sans: 'Segoe UI', Inter, ui-sans-serif, system-ui, sans-serif;
-    --color-accent: #b6f23d;
-    --color-ink: #070a08;
+    /* Point the utility colours at the runtime tokens so bg-accent/text-ink
+       follow whichever theme scope is active instead of a frozen hex. */
+    --color-accent: var(--accent);
+    --color-ink: var(--accent-ink);
 }
 
 @layer base {
@@ -76,6 +78,11 @@
     .icon-button:hover { border-color: var(--accent); color: var(--accent); }
     .tag { @apply inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold; border-color: var(--line); background: rgba(255,255,255,.025); color: var(--muted); }
 
+    .page-link { @apply inline-grid h-10 min-w-10 place-items-center rounded-xl border px-3 text-sm font-bold transition; border-color: var(--line); background: var(--surface); color: var(--muted); }
+    .page-link:hover { border-color: var(--accent); color: var(--text); }
+    .page-link.is-active { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: rgba(182,242,61,.08); color: var(--accent); }
+    .page-link.is-disabled { opacity: .42; pointer-events: none; }
+
     .nav-link { @apply relative rounded-full px-1 py-2 text-sm font-semibold transition; color: var(--muted); }
     .nav-link:hover, .nav-link.active { color: var(--text); }
     .nav-link.active::after { content: ''; @apply absolute inset-x-1 -bottom-0.5 h-0.5 rounded-full; background: var(--accent); }
@@ -114,6 +121,208 @@
     .sortable-chosen { box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
     .crop-dialog::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); }
     .cropper-view-box, .cropper-face { border-radius: 1.25rem; }
+}
+
+/*
+ * Public site theme ("aurora"). Scoped to <html class="site"> so the admin panel,
+ * which shares this stylesheet, keeps the original dark tokens untouched.
+ * Light is the default; dark applies via prefers-color-scheme unless the visitor
+ * explicitly picked a theme (data-theme wins in both directions).
+ */
+@layer components {
+    .site {
+        color-scheme: light;
+        --page: #f5f6fc;
+        --page-glow-a: rgba(109, 92, 246, .20);
+        --page-glow-b: rgba(30, 157, 241, .16);
+        --surface: rgba(255, 255, 255, .70);
+        --surface-solid: #ffffff;
+        --surface-raised: rgba(255, 255, 255, .92);
+        --surface-soft: rgba(255, 255, 255, .58);
+        --line: rgba(21, 24, 62, .10);
+        --line-strong: rgba(21, 24, 62, .22);
+        --text: #16182e;
+        --muted: #5c6180;
+        /* Slightly darker than the brand violet so small labels clear 4.5:1 on light surfaces. */
+        --accent: #5b4ae8;
+        --accent-2: #1580cc;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(109, 92, 246, .10);
+        --danger: #dc2626;
+        --warn: #b45309;
+        --shadow-card: 0 20px 55px rgba(20, 22, 60, .08);
+        --shadow-float: 0 26px 70px rgba(20, 22, 60, .14);
+        --on-media: #ffffff;
+    }
+
+    .site[data-theme='dark'] { color-scheme: dark; }
+    @media (prefers-color-scheme: dark) {
+        .site:not([data-theme='light']) { color-scheme: dark; }
+    }
+
+    .site[data-theme='dark'],
+    .site:not([data-theme='light']) {
+        --dark-page: #080a16;
+        --dark-glow-a: rgba(139, 124, 255, .22);
+        --dark-glow-b: rgba(56, 189, 248, .16);
+        --dark-surface: rgba(255, 255, 255, .05);
+        --dark-surface-solid: #10132a;
+        --dark-surface-raised: rgba(255, 255, 255, .085);
+        --dark-surface-soft: rgba(255, 255, 255, .035);
+        --dark-line: rgba(255, 255, 255, .11);
+        --dark-line-strong: rgba(255, 255, 255, .24);
+        --dark-text: #e8eaf6;
+        --dark-muted: #a0a5c4;
+        --dark-accent: #9b8cff;
+        --dark-accent-2: #56ccf2;
+        --dark-accent-ink: #0a0b18;
+        --dark-accent-soft: rgba(155, 140, 255, .14);
+        --dark-danger: #f87171;
+        --dark-warn: #fbbf24;
+        --dark-shadow-card: 0 20px 55px rgba(0, 0, 0, .38);
+        --dark-shadow-float: 0 26px 70px rgba(0, 0, 0, .5);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .site:not([data-theme='light']) {
+            --page: var(--dark-page);
+            --page-glow-a: var(--dark-glow-a);
+            --page-glow-b: var(--dark-glow-b);
+            --surface: var(--dark-surface);
+            --surface-solid: var(--dark-surface-solid);
+            --surface-raised: var(--dark-surface-raised);
+            --surface-soft: var(--dark-surface-soft);
+            --line: var(--dark-line);
+            --line-strong: var(--dark-line-strong);
+            --text: var(--dark-text);
+            --muted: var(--dark-muted);
+            --accent: var(--dark-accent);
+            --accent-2: var(--dark-accent-2);
+            --accent-ink: var(--dark-accent-ink);
+            --accent-soft: var(--dark-accent-soft);
+            --danger: var(--dark-danger);
+            --warn: var(--dark-warn);
+            --shadow-card: var(--dark-shadow-card);
+            --shadow-float: var(--dark-shadow-float);
+        }
+    }
+
+    .site[data-theme='dark'] {
+        --page: var(--dark-page);
+        --page-glow-a: var(--dark-glow-a);
+        --page-glow-b: var(--dark-glow-b);
+        --surface: var(--dark-surface);
+        --surface-solid: var(--dark-surface-solid);
+        --surface-raised: var(--dark-surface-raised);
+        --surface-soft: var(--dark-surface-soft);
+        --line: var(--dark-line);
+        --line-strong: var(--dark-line-strong);
+        --text: var(--dark-text);
+        --muted: var(--dark-muted);
+        --accent: var(--dark-accent);
+        --accent-2: var(--dark-accent-2);
+        --accent-ink: var(--dark-accent-ink);
+        --accent-soft: var(--dark-accent-soft);
+        --danger: var(--dark-danger);
+        --warn: var(--dark-warn);
+        --shadow-card: var(--dark-shadow-card);
+        --shadow-float: var(--dark-shadow-float);
+    }
+
+    .site body {
+        background:
+            radial-gradient(58rem 40rem at 88% -12%, var(--page-glow-a), transparent 62%),
+            radial-gradient(46rem 34rem at 2% 6%, var(--page-glow-b), transparent 60%),
+            var(--page);
+        background-repeat: no-repeat;
+        color: var(--text);
+    }
+
+    /* Softer type than the original ultra-black weights. */
+    .site .font-black { font-weight: 800; }
+    .site .display-title { @apply tracking-[-0.03em]; }
+    .site .section-title { @apply tracking-[-0.022em]; }
+
+    .site .surface,
+    .site .surface-soft {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(20px) saturate(150%);
+        box-shadow: var(--shadow-card);
+    }
+    .site .surface-hover:hover {
+        border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+        box-shadow: var(--shadow-float);
+    }
+
+    .site .text-gradient {
+        background: linear-gradient(115deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .site .eyebrow::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+    .site .btn-primary {
+        background: linear-gradient(115deg, var(--accent), var(--accent-2));
+        color: var(--accent-ink);
+        box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .site .btn-primary:hover { box-shadow: 0 18px 46px color-mix(in srgb, var(--accent) 42%, transparent); }
+    .site .btn-secondary { background: var(--surface); backdrop-filter: blur(14px); }
+    .site .icon-button { background: var(--surface); backdrop-filter: blur(14px); }
+    .site .tag { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+
+    .site .site-header {
+        background: color-mix(in srgb, var(--page) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px) saturate(150%);
+    }
+    .site .brand-mark {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: var(--accent-ink);
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 34%, transparent);
+    }
+    .site .nav-link.active::after { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .site .page-link.is-active { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
+    .site .project-placeholder {
+        background:
+            radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 42%),
+            linear-gradient(150deg, color-mix(in srgb, var(--accent-2) 20%, var(--surface-solid)), var(--surface-solid) 72%);
+    }
+    .site .media-overlay { background: linear-gradient(to top, rgba(6, 8, 24, .78), transparent); }
+    .site .text-on-media { color: var(--on-media); }
+    .site .divider-soft { border-color: var(--line); }
+    .site .surface-tint { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+    .site .text-danger { color: var(--danger); }
+    .site .badge-warn { border-color: color-mix(in srgb, var(--warn) 32%, transparent); background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
+    .site .badge-warn-dot { background: var(--warn); }
+    .site .timeline-rail { background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 22%, transparent) 45%, transparent); }
+    .site .timeline-dot { background: var(--accent); border-color: var(--page); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 15%, transparent); }
+    .site .text-faint { color: var(--muted); opacity: .55; }
+    /* Stat cards reveal in sequence; --stat-delay is set per card in the view. */
+    .site .stat-card { transition-delay: var(--stat-delay, 0ms); }
+    .site .stat-value { font-variant-numeric: tabular-nums; }
+    .site .stat-rule { background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .45s ease; }
+    .site .stat-card:hover .stat-rule { width: 3.5rem; }
+    .site .toast-danger { border-color: color-mix(in srgb, var(--danger) 30%, transparent); background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); }
+    .site .surface-panel { background: var(--surface-solid); border: 1px solid var(--line); box-shadow: var(--shadow-float); color: var(--text); }
+    .site .admin-sidebar { background: color-mix(in srgb, var(--page) 82%, transparent); border-color: var(--line); backdrop-filter: blur(20px) saturate(150%); }
+    .site .tint-hover { @apply transition duration-300; }
+    .site .tint-hover:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+    /* Theme switch shows the mode it will switch TO. */
+    .site [data-icon-to-light] { display: none; }
+    .site [data-icon-to-dark] { display: block; }
+    @media (prefers-color-scheme: dark) {
+        .site:not([data-theme='light']) [data-icon-to-light] { display: block; }
+        .site:not([data-theme='light']) [data-icon-to-dark] { display: none; }
+    }
+    .site[data-theme='dark'] [data-icon-to-light] { display: block; }
+    .site[data-theme='dark'] [data-icon-to-dark] { display: none; }
+    .site[data-theme='light'] [data-icon-to-light] { display: none; }
+    .site[data-theme='light'] [data-icon-to-dark] { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {

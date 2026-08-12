@@ -34,7 +34,7 @@
                             @if($value instanceof \Carbon\CarbonInterface)
                                 {{ $value->format('M Y') }}
                             @elseif(is_bool($value))
-                                <span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $value ? 'bg-accent/10 text-accent' : 'bg-white/5 text-muted' }}">{{ $value ? 'Yes' : 'No' }}</span>
+                                <span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $value ? 'bg-accent/10 text-accent' : 'surface-tint text-muted' }}">{{ $value ? 'Yes' : 'No' }}</span>
                             @elseif(is_array($value))
                                 <span class="line-clamp-2">{{ implode(', ', $value) }}</span>
                             @else
@@ -57,7 +57,7 @@
 <div class="surface hidden overflow-hidden rounded-3xl md:block">
     <div class="overflow-x-auto">
         <table class="w-full min-w-[900px] text-left">
-            <thead class="border-b border-subtle bg-white/[.02] text-xs uppercase tracking-[.14em] text-muted">
+            <thead class="border-b border-subtle surface-tint text-xs uppercase tracking-[.14em] text-muted">
                 <tr>
                     <th class="w-16 px-4 py-4 text-center font-bold">Order</th>
                     @foreach($columns as $label)<th class="px-5 py-4 font-bold">{{ $label }}</th>@endforeach
@@ -66,7 +66,7 @@
             </thead>
             <tbody class="divide-y divide-subtle" data-sortable data-sort-url="{{ route('admin.sort-order.update', $sortResource) }}" data-sort-start="{{ $sortStart }}">
                 @forelse($items as $item)
-                    <tr class="transition hover:bg-white/[.015]" data-sort-row data-id="{{ $item->getKey() }}">
+                    <tr class="tint-hover" data-sort-row data-id="{{ $item->getKey() }}">
                         <td class="px-4 py-4 text-center">
                             <button type="button" data-drag-handle class="icon-button !size-9 cursor-grab active:cursor-grabbing" aria-label="Drag to reorder {{ data_get($item, array_key_first($columns)) }}">
                                 <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg>
@@ -78,7 +78,7 @@
                                 @if($value instanceof \Carbon\CarbonInterface)
                                     {{ $value->format('M Y') }}
                                 @elseif(is_bool($value))
-                                    <span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $value ? 'bg-accent/10 text-accent' : 'bg-white/5 text-muted' }}">{{ $value ? 'Yes' : 'No' }}</span>
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $value ? 'bg-accent/10 text-accent' : 'surface-tint text-muted' }}">{{ $value ? 'Yes' : 'No' }}</span>
                                 @elseif(is_array($value))
                                     {{ implode(', ', $value) }}
                                 @elseif($key === 'url')
