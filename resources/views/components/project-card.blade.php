@@ -15,7 +15,7 @@
             <div class="mb-3 flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[.16em] text-muted"><span class="line-clamp-1">{{ $project->company }}</span><span>{{ $project->completed_at?->format('Y') }}</span></div>
             <h2 class="text-xl font-black tracking-tight sm:text-2xl">{{ $project->name }}</h2>
             <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{{ $project->short_description }}</p>
-            <div class="mt-5 flex flex-wrap gap-2">
+            <div class="mb-7 mt-5 flex flex-wrap gap-2">
                 @foreach(array_slice($project->technology_stack ?? [], 0, 4) as $tech)<span class="tag">{{ $tech }}</span>@endforeach
             </div>
             <div class="mt-auto flex items-center justify-between border-t border-subtle pt-5 text-sm font-bold">
