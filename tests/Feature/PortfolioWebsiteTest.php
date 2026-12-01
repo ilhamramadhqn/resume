@@ -161,6 +161,41 @@ class PortfolioWebsiteTest extends TestCase
         $this->assertSame($images->first()->id, $project->images()->orderBy('sort_order')->value('id'));
     }
 
+    public function test_project_gallery_renders_accessible_image_preview_controls(): void
+    {
+        $project = $this->project();
+        $project->images()->delete();
+
+        $firstImage = ProjectImage::query()->create([
+            'project_id' => $project->id,
+            'image_path' => 'projects/gallery/dashboard.webp',
+            'caption' => 'Dashboard overview',
+            'sort_order' => 1,
+        ]);
+        ProjectImage::query()->create([
+            'project_id' => $project->id,
+            'image_path' => 'projects/gallery/report.webp',
+            'caption' => 'Operational report',
+            'sort_order' => 2,
+        ]);
+
+        $response = $this->get(route('portfolio.show', $project));
+
+        $response->assertOk()
+            ->assertSee('data-project-gallery', false)
+            ->assertSee('data-gallery-src="'.Storage::url($firstImage->image_path).'"', false)
+            ->assertSee('aria-label="Preview image 1 of 2: Dashboard overview"', false)
+            ->assertSee('data-gallery-preview', false)
+            ->assertSee('aria-labelledby="gallery-preview-title"', false)
+            ->assertSee('data-gallery-preview-image', false)
+            ->assertSee('data-gallery-counter', false)
+            ->assertSee('data-gallery-previous', false)
+            ->assertSee('data-gallery-next', false)
+            ->assertSee('data-gallery-close', false);
+
+        $this->assertSame(2, substr_count($response->getContent(), 'data-gallery-item'));
+    }
+
     public function test_all_admin_image_fields_use_the_crop_workflow(): void
     {
         $admin = User::query()->where('is_admin', true)->firstOrFail();

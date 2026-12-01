@@ -152,6 +152,94 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((element) => reveal.observe(element));
 
+    const projectGallery = document.querySelector('[data-project-gallery]');
+    const galleryDialog = document.querySelector('[data-gallery-preview]');
+
+    if (projectGallery && galleryDialog) {
+        const galleryItems = Array.from(projectGallery.querySelectorAll('[data-gallery-item]'));
+        const previewImage = galleryDialog.querySelector('[data-gallery-preview-image]');
+        const previewCaption = galleryDialog.querySelector('[data-gallery-caption]');
+        const previewCounter = galleryDialog.querySelector('[data-gallery-counter]');
+        const previousButton = galleryDialog.querySelector('[data-gallery-previous]');
+        const nextButton = galleryDialog.querySelector('[data-gallery-next]');
+        const closeButton = galleryDialog.querySelector('[data-gallery-close]');
+        let activeIndex = 0;
+        let returnFocus = null;
+
+        const normalizeIndex = (index) => (index + galleryItems.length) % galleryItems.length;
+
+        const renderPreview = (index) => {
+            if (!galleryItems.length || !previewImage) return;
+
+            activeIndex = normalizeIndex(index);
+            const item = galleryItems[activeIndex];
+            const caption = item.dataset.galleryCaption || '';
+
+            previewImage.src = item.dataset.gallerySrc;
+            previewImage.alt = item.dataset.galleryAlt || '';
+            if (previewCaption) {
+                previewCaption.textContent = caption;
+                previewCaption.hidden = !caption;
+            }
+            if (previewCounter) previewCounter.textContent = `Image ${activeIndex + 1} of ${galleryItems.length}`;
+
+            const hasMultipleImages = galleryItems.length > 1;
+            if (previousButton) previousButton.hidden = !hasMultipleImages;
+            if (nextButton) nextButton.hidden = !hasMultipleImages;
+
+            if (hasMultipleImages) {
+                [normalizeIndex(activeIndex - 1), normalizeIndex(activeIndex + 1)].forEach((nearbyIndex) => {
+                    const preload = new Image();
+                    preload.src = galleryItems[nearbyIndex].dataset.gallerySrc;
+                });
+            }
+        };
+
+        const closePreview = () => {
+            if (galleryDialog.open) galleryDialog.close();
+        };
+
+        galleryItems.forEach((item, index) => item.addEventListener('click', () => {
+            returnFocus = item;
+            renderPreview(index);
+            if (!galleryDialog.open) galleryDialog.showModal();
+            document.body.classList.add('gallery-preview-open');
+            closeButton?.focus();
+        }));
+
+        previousButton?.addEventListener('click', () => renderPreview(activeIndex - 1));
+        nextButton?.addEventListener('click', () => renderPreview(activeIndex + 1));
+        closeButton?.addEventListener('click', closePreview);
+
+        galleryDialog.addEventListener('click', (event) => {
+            if (event.target === galleryDialog) closePreview();
+        });
+        galleryDialog.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                renderPreview(activeIndex - 1);
+            }
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                renderPreview(activeIndex + 1);
+            }
+            if (event.key === 'Home') {
+                event.preventDefault();
+                renderPreview(0);
+            }
+            if (event.key === 'End') {
+                event.preventDefault();
+                renderPreview(galleryItems.length - 1);
+            }
+        });
+        galleryDialog.addEventListener('close', () => {
+            document.body.classList.remove('gallery-preview-open');
+            previewImage?.removeAttribute('src');
+            returnFocus?.focus();
+            returnFocus = null;
+        });
+    }
+
     document.querySelectorAll('[data-present-toggle]').forEach((toggle) => {
         const endDate = toggle.closest('form')?.querySelector('[data-end-date]');
         if (!endDate) return;
