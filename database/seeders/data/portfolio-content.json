@@ -1,0 +1,1270 @@
+{
+    "users": [
+        {
+            "name": "Ilham Ramadhan",
+            "email": "ilhamramadhqn@gmail.com",
+            "email_verified_at": null,
+            "is_admin": 1
+        }
+    ],
+    "profiles": [
+        {
+            "full_name": "Ilham Ramadhan",
+            "job_title": "IT Developer & Full-Stack Developer",
+            "summary": "Information Systems graduate and Informatics alumnus with hands-on experience building full-stack web applications, enterprise systems, and responsive digital products.",
+            "about": "I am an Information Systems graduate from Institut Digital Ekonomi LPKIA (GPA 3.59) and an Informatics graduate from Institut Teknologi Nasional Bandung (GPA 3.52). I enjoy learning new things, taking on technical challenges, and collaborating with teams to solve real business problems. My professional focus is programming, application development, system architecture, and dependable project delivery.",
+            "email": "ilhamramadhqn@gmail.com",
+            "phone": "+62 898 8401 498",
+            "location": "Kabupaten Bandung, Indonesia",
+            "birth_place": "Bandung",
+            "profile_photo": "profile/YYH5CgpyqFqNL79wOEBYH7CiOcKWvaWN1bU2ivPG.webp",
+            "seo_description": "Portfolio of Ilham Ramadhan, an IT Developer and Full-Stack Developer based in Bandung, Indonesia.",
+            "available_for_work": 1
+        }
+    ],
+    "experiences": [
+        {
+            "company": "PT. Hardan Teknologi Integra",
+            "location": "Bandung, Indonesia",
+            "position": "IT Developer",
+            "employment_type": "Full-time",
+            "start_date": "2023-09-01",
+            "end_date": null,
+            "is_current": 1,
+            "description": [
+                "Develop and maintain full-stack web applications for shipping management, shipbuilding management, and cooperative systems using CodeIgniter.",
+                "Design and implement end-to-end modules based on client business requirements, from database design to frontend delivery.",
+                "Translate client customization requests into scalable technical solutions and propose system improvements.",
+                "Perform bug fixing, debugging, performance optimization, estimation, planning, quality testing, deployment, and production maintenance."
+            ],
+            "sort_order": 1,
+            "is_published": 1
+        },
+        {
+            "company": "CV. Arsa Samudra Pratama",
+            "location": "Kabupaten Bandung, Indonesia",
+            "position": "Fullstack Developer",
+            "employment_type": "Contract",
+            "start_date": "2025-04-01",
+            "end_date": "2026-07-31",
+            "is_current": 0,
+            "description": [
+                "● Designed and developed an integrated Enterprise Resource Planning (ERP) system to support company operations across",
+                "multiple departments.",
+                "● Built and maintained inventory management modules, including Item Management, Stock In, Stock Out, Stock Transfer,",
+                "Stock Return, and Stock Opname.",
+                "● Developed Procurement and Warehouse Management modules to streamline purchasing and inventory workflows.",
+                "● Implemented Finance modules covering Accounts Receivable, Accounts Payable, Invoice Management, and financial",
+                "reporting.",
+                "● Developed a Project Management Office (PMO) application to manage project planning, task tracking, and operational",
+                "monitoring.",
+                "● Designed and developed the company's e-commerce platform, Latela, including product management, order processing,",
+                "payment integration, and customer management features.",
+                "● Managed application deployment, maintenance, database optimization, and system enhancements."
+            ],
+            "sort_order": 2,
+            "is_published": 1
+        },
+        {
+            "company": "CV. Tirta Haderi",
+            "location": "Bandung, Indonesia",
+            "position": "Full-Stack Developer",
+            "employment_type": "Part-time",
+            "start_date": "2022-01-01",
+            "end_date": "2023-02-01",
+            "is_current": 0,
+            "description": [
+                "Developed a blog feature with dynamic site rendering to improve web performance.",
+                "Configured frontend reporting and monitoring to improve website quality.",
+                "Created promotional content for social media and e-commerce channels.",
+                "Proposed solutions to identified business problems and coordinated quality testing activities."
+            ],
+            "sort_order": 3,
+            "is_published": 1
+        },
+        {
+            "company": "PT Pos Indonesia (Persero)",
+            "location": "Bandung, Indonesia",
+            "position": "Web Platform Engineer",
+            "employment_type": "Internship",
+            "start_date": "2020-02-01",
+            "end_date": "2020-04-01",
+            "is_current": 0,
+            "description": [
+                "Entered employee assessment data and reported data-entry error records.",
+                "Assisted with prospective employee assessments.",
+                "Monitored and inspected the company application and proposed corrective improvements."
+            ],
+            "sort_order": 4,
+            "is_published": 1
+        },
+        {
+            "company": "Bandung Creative Hub",
+            "location": "Bandung, Indonesia",
+            "position": "Full-Stack Developer",
+            "employment_type": "Internship",
+            "start_date": "2019-09-01",
+            "end_date": "2019-11-01",
+            "is_current": 0,
+            "description": [
+                "Helped brainstorm, design, develop, test, deploy, and launch backend features for a scheduling information system across four teams.",
+                "Assisted software testing and maintained SQL stored procedures.",
+                "Wrote technical content for the company website."
+            ],
+            "sort_order": 5,
+            "is_published": 1
+        }
+    ],
+    "educations": [
+        {
+            "institution": "Institut Teknologi Nasional",
+            "location": "Bandung, Indonesia",
+            "degree": "Bachelor",
+            "field_of_study": "Informatics",
+            "start_year": 2021,
+            "end_year": 2024,
+            "gpa": "3.52",
+            "coursework": [
+                "Algorithms",
+                "Machine Learning",
+                "Data Mining",
+                "Data Science"
+            ],
+            "sort_order": 1,
+            "is_published": 1
+        },
+        {
+            "institution": "Institut Digital Ekonomi LPKIA",
+            "location": "Bandung, Indonesia",
+            "degree": "Diploma",
+            "field_of_study": "Information Systems",
+            "start_year": 2017,
+            "end_year": 2020,
+            "gpa": "3.59",
+            "coursework": [
+                "Algorithms",
+                "Data Structures",
+                "Clean Code & Design Pattern",
+                "Object-Oriented Programming",
+                "Database"
+            ],
+            "sort_order": 2,
+            "is_published": 1
+        },
+        {
+            "institution": "SMA Negeri 1 Majalaya",
+            "location": "Kabupaten Bandung, Indonesia",
+            "degree": "High School",
+            "field_of_study": "Mathematics and Natural Sciences",
+            "start_year": 2014,
+            "end_year": 2017,
+            "gpa": null,
+            "coursework": [
+                "Mathematics",
+                "Physics",
+                "Chemistry",
+                "Biology"
+            ],
+            "sort_order": 3,
+            "is_published": 1
+        }
+    ],
+    "skills": [
+        {
+            "name": "PHP",
+            "category": "programming_language",
+            "level": "Advanced",
+            "sort_order": 1,
+            "is_published": 1
+        },
+        {
+            "name": "JavaScript",
+            "category": "programming_language",
+            "level": "Advanced",
+            "sort_order": 2,
+            "is_published": 1
+        },
+        {
+            "name": "TypeScript",
+            "category": "programming_language",
+            "level": "Advance",
+            "sort_order": 3,
+            "is_published": 1
+        },
+        {
+            "name": "HTML",
+            "category": "programming_language",
+            "level": "Advanced",
+            "sort_order": 4,
+            "is_published": 1
+        },
+        {
+            "name": "CSS",
+            "category": "programming_language",
+            "level": "Advanced",
+            "sort_order": 5,
+            "is_published": 1
+        },
+        {
+            "name": "Laravel",
+            "category": "framework",
+            "level": "Advanced",
+            "sort_order": 6,
+            "is_published": 1
+        },
+        {
+            "name": "CodeIgniter",
+            "category": "framework",
+            "level": "Advanced",
+            "sort_order": 7,
+            "is_published": 1
+        },
+        {
+            "name": "Node.js",
+            "category": "framework",
+            "level": "Advanced",
+            "sort_order": 8,
+            "is_published": 1
+        },
+        {
+            "name": "Express.js",
+            "category": "framework",
+            "level": "Advanced",
+            "sort_order": 9,
+            "is_published": 1
+        },
+        {
+            "name": "MySQL",
+            "category": "database",
+            "level": null,
+            "sort_order": 10,
+            "is_published": 1
+        },
+        {
+            "name": "Postgree",
+            "category": "database",
+            "level": null,
+            "sort_order": 11,
+            "is_published": 1
+        },
+        {
+            "name": "SQLServer",
+            "category": "database",
+            "level": null,
+            "sort_order": 12,
+            "is_published": 1
+        },
+        {
+            "name": "Git",
+            "category": "tool",
+            "level": null,
+            "sort_order": 13,
+            "is_published": 1
+        },
+        {
+            "name": "Docker",
+            "category": "tool",
+            "level": null,
+            "sort_order": 14,
+            "is_published": 1
+        },
+        {
+            "name": "Termius",
+            "category": "tool",
+            "level": null,
+            "sort_order": 15,
+            "is_published": 1
+        },
+        {
+            "name": "Navicat",
+            "category": "tool",
+            "level": null,
+            "sort_order": 16,
+            "is_published": 1
+        },
+        {
+            "name": "IBM Rational Rose",
+            "category": "tool",
+            "level": null,
+            "sort_order": 17,
+            "is_published": 1
+        },
+        {
+            "name": "Microsoft Office",
+            "category": "tool",
+            "level": null,
+            "sort_order": 18,
+            "is_published": 1
+        },
+        {
+            "name": "Adobe",
+            "category": "tool",
+            "level": null,
+            "sort_order": 19,
+            "is_published": 1
+        },
+        {
+            "name": "CorelDRAW",
+            "category": "tool",
+            "level": null,
+            "sort_order": 20,
+            "is_published": 1
+        },
+        {
+            "name": "Vue.js",
+            "category": "framework",
+            "level": "Advanced",
+            "sort_order": 21,
+            "is_published": 1
+        },
+        {
+            "name": "Tailwind CSS",
+            "category": "programming_language",
+            "level": "Advance",
+            "sort_order": 22,
+            "is_published": 1
+        }
+    ],
+    "certificates": [
+        {
+            "name": "TOEFL",
+            "issuer": "English Proficiency Certification",
+            "issued_at": null,
+            "credential_url": null,
+            "image_path": null,
+            "sort_order": 1,
+            "is_published": 1
+        },
+        {
+            "name": "TOEIC",
+            "issuer": "English Proficiency Certification",
+            "issued_at": null,
+            "credential_url": null,
+            "image_path": null,
+            "sort_order": 2,
+            "is_published": 1
+        },
+        {
+            "name": "Database Administration Fundamentals",
+            "issuer": "Microsoft",
+            "issued_at": null,
+            "credential_url": null,
+            "image_path": null,
+            "sort_order": 3,
+            "is_published": 1
+        },
+        {
+            "name": "MikroTik Certified Network Associate (MTCNA)",
+            "issuer": "MikroTik",
+            "issued_at": null,
+            "credential_url": null,
+            "image_path": null,
+            "sort_order": 4,
+            "is_published": 1
+        },
+        {
+            "name": "Java Programming Fundamentals",
+            "issuer": "Oracle",
+            "issued_at": null,
+            "credential_url": null,
+            "image_path": null,
+            "sort_order": 5,
+            "is_published": 1
+        },
+        {
+            "name": "Pelatihan Peningkatan Kemampuan Kewirausahaan Pemuda Tingkat Provinsi Jawa Barat",
+            "issuer": "DISPORA Jawa Barat",
+            "issued_at": null,
+            "credential_url": null,
+            "image_path": null,
+            "sort_order": 6,
+            "is_published": 1
+        }
+    ],
+    "projects": [
+        {
+            "name": "Latela Company Profile",
+            "slug": "latela-company-profile",
+            "company": "Latela Hijab",
+            "role": "Full-Stack Developer",
+            "completed_at": null,
+            "short_description": "A responsive company profile and content management website that presents Latela’s brand story, values, milestones, CSR programs, creator community, and career opportunities.",
+            "description": [
+                "Built a responsive company profile that translates Latela’s brand identity into a clear public experience across desktop and mobile.",
+                "Developed structured sections for company commitments, milestones, scholarship and CSR initiatives, creators, and career opportunities.",
+                "Implemented an admin dashboard for managing homepage content, site identity, career information, and creator program content.",
+                "Added reusable content controls so the team can update key pages without changing application code."
+            ],
+            "technology_stack": [
+                "Laravel",
+                "PHP",
+                "MySQL",
+                "Tailwind CSS",
+                "JavaScript"
+            ],
+            "thumbnail_path": "projects/thumbnails/I5E8eyRngy0T2wP2Q66wVvyNtkz3VuHCf47jlE1E.webp",
+            "demo_url": null,
+            "github_url": null,
+            "is_featured": 1,
+            "is_published": 1,
+            "sort_order": 1,
+            "images": [
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-001.jpg",
+                    "caption": "Latela public homepage and brand introduction",
+                    "sort_order": 1
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-002.jpg",
+                    "caption": "Our Story section presenting Latela's brand journey",
+                    "sort_order": 2
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-003.jpg",
+                    "caption": "Our Commitment section and kindness ecosystem pillars",
+                    "sort_order": 3
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-004.jpg",
+                    "caption": "Latela company values and guiding principles",
+                    "sort_order": 4
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-005.jpg",
+                    "caption": "CSR program introduction: A Journey of Hope and Kindness",
+                    "sort_order": 5
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-006.jpg",
+                    "caption": "Latela Education Scholarship program and recipients",
+                    "sort_order": 6
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-007.jpg",
+                    "caption": "CSR activity gallery highlighting community initiatives",
+                    "sort_order": 7
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-008.jpg",
+                    "caption": "Career page introducing opportunities to grow with Latela",
+                    "sort_order": 8
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-009.jpg",
+                    "caption": "Career application channels and recruitment information",
+                    "sort_order": 9
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-010.jpg",
+                    "caption": "Latela Creators program introduction",
+                    "sort_order": 10
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-011.jpg",
+                    "caption": "Creator pathways for brand ambassadors and affiliates",
+                    "sort_order": 11
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-012.jpg",
+                    "caption": "Latela CMS administration dashboard",
+                    "sort_order": 12
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-013.jpg",
+                    "caption": "Administrator profile and password settings",
+                    "sort_order": 13
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-014.jpg",
+                    "caption": "Homepage content and website identity settings",
+                    "sort_order": 14
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-015.jpg",
+                    "caption": "CSR page content management",
+                    "sort_order": 15
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-016.jpg",
+                    "caption": "Career page image and recruitment settings",
+                    "sort_order": 16
+                },
+                {
+                    "image_path": "projects/gallery/latela-company-profile-v2-017.jpg",
+                    "caption": "Latela Creators content and QR code settings",
+                    "sort_order": 17
+                }
+            ]
+        },
+        {
+            "name": "Arshi Technical Company Profile",
+            "slug": "arshi-technical-company-profile",
+            "company": "PT. Arshi Technical Solution",
+            "role": "Full-Stack Developer",
+            "completed_at": null,
+            "short_description": "A premium company profile and CMS for PT. Arshi Technical Solution, showcasing interior, furniture, and construction services, product collections, portfolio, testimonials, and consultation channels.",
+            "description": [
+                "Designed and developed a premium responsive company profile aligned with Arshi’s interior and furniture visual identity.",
+                "Created service, product, portfolio, testimonial, about, and contact experiences with clear conversion paths.",
+                "Built an admin workspace for managing products, categories, services, portfolio items, testimonials, and company information.",
+                "Integrated configurable website settings so business content can be maintained from one dashboard."
+            ],
+            "technology_stack": [
+                "Laravel",
+                "PHP",
+                "MySQL",
+                "Tailwind CSS",
+                "JavaScript"
+            ],
+            "thumbnail_path": "projects/thumbnails/1uTYOFp1nVFrT6QcRsF7k0muOZl28v8TSqYsECdT.webp",
+            "demo_url": null,
+            "github_url": null,
+            "is_featured": 1,
+            "is_published": 1,
+            "sort_order": 2,
+            "images": [
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-001.jpg",
+                    "caption": "Arshi Technical public homepage and consultation call to action",
+                    "sort_order": 1
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-002.jpg",
+                    "caption": "Interior, furniture, installation, and construction services",
+                    "sort_order": 2
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-003.jpg",
+                    "caption": "Company commitment to quality and professional delivery",
+                    "sort_order": 3
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-004.jpg",
+                    "caption": "Premium furniture and decoration product collection",
+                    "sort_order": 4
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-005.jpg",
+                    "caption": "Five-step project delivery process",
+                    "sort_order": 5
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-006.jpg",
+                    "caption": "Contact information and consultation request form",
+                    "sort_order": 6
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-007.jpg",
+                    "caption": "Arshi Technical CMS dashboard",
+                    "sort_order": 7
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-008.jpg",
+                    "caption": "Product catalog management",
+                    "sort_order": 8
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-009.jpg",
+                    "caption": "Product details and media editor",
+                    "sort_order": 9
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-010.jpg",
+                    "caption": "Product and portfolio category management",
+                    "sort_order": 10
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-011.jpg",
+                    "caption": "Service catalog management",
+                    "sort_order": 11
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-012.jpg",
+                    "caption": "Service content and feature editor",
+                    "sort_order": 12
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-013.jpg",
+                    "caption": "Project portfolio management",
+                    "sort_order": 13
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-014.jpg",
+                    "caption": "Portfolio project details editor",
+                    "sort_order": 14
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-015.jpg",
+                    "caption": "Customer testimonial management",
+                    "sort_order": 15
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-016.jpg",
+                    "caption": "About page content settings",
+                    "sort_order": 16
+                },
+                {
+                    "image_path": "projects/gallery/arshi-technical-company-profile-017.jpg",
+                    "caption": "Website identity, logo, and favicon settings",
+                    "sort_order": 17
+                }
+            ]
+        },
+        {
+            "name": "Shipping Management",
+            "slug": "shipping-management",
+            "company": "PT. Pelnas Wibowo Bersaudara",
+            "role": "Full-Stack Developer",
+            "completed_at": null,
+            "short_description": "An integrated shipping operations platform for managing vessels, clients, projects, estimates, procurement, warehouse activity, finance, maintenance, crew, documents, and operational reporting.",
+            "description": [
+                "Centralized vessel and shipping project data across clients, estimates, procurement, warehouse, finance, and maintenance workflows.",
+                "Built operational dashboards for invoice status, document expirations, vessel availability, and active voyages.",
+                "Implemented structured modules for boat crews, agents, inventory movement, stock opname, payment requests, and project costs.",
+                "Produced printable reports and company documents to support daily operations and management review."
+            ],
+            "technology_stack": [
+                "CodeIgniter",
+                "PHP",
+                "MySQL",
+                "Bootstrap",
+                "JavaScript"
+            ],
+            "thumbnail_path": "projects/thumbnails/0rHa4opbup85aKGDwv6Oj5K7KZPfWZwjnAgy1Sen.webp",
+            "demo_url": null,
+            "github_url": null,
+            "is_featured": 1,
+            "is_published": 1,
+            "sort_order": 3,
+            "images": [
+                {
+                    "image_path": "projects/gallery/shipping-management-001.jpg",
+                    "caption": "Shipping Management secure sign-in page",
+                    "sort_order": 1
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-002.jpg",
+                    "caption": "Operations dashboard with invoices, document alerts, and vessel schedules",
+                    "sort_order": 2
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-003.jpg",
+                    "caption": "Internal messaging inbox",
+                    "sort_order": 3
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-004.jpg",
+                    "caption": "Shipping project portfolio and progress tracking",
+                    "sort_order": 4
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-005.jpg",
+                    "caption": "Project overview with financial and fuel monitoring",
+                    "sort_order": 5
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-006.jpg",
+                    "caption": "Multi-task creation form for project operations",
+                    "sort_order": 6
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-007.jpg",
+                    "caption": "Project harbor and port assignments",
+                    "sort_order": 7
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-008.jpg",
+                    "caption": "Vessel status and voyage updates",
+                    "sort_order": 8
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-009.jpg",
+                    "caption": "Project payment terms and invoice progress",
+                    "sort_order": 9
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-010.jpg",
+                    "caption": "Demurrage calculation and activity records",
+                    "sort_order": 10
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-011.jpg",
+                    "caption": "Project invoice management",
+                    "sort_order": 11
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-012.jpg",
+                    "caption": "Project payment records",
+                    "sort_order": 12
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-013.jpg",
+                    "caption": "Project crew assignments and cost details",
+                    "sort_order": 13
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-014.jpg",
+                    "caption": "Route estimate and simulation list",
+                    "sort_order": 14
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-015.jpg",
+                    "caption": "Route estimate details and operating cost calculation",
+                    "sort_order": 15
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-016.jpg",
+                    "caption": "Agency project management",
+                    "sort_order": 16
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-017.jpg",
+                    "caption": "Client account and project financial summary",
+                    "sort_order": 17
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-018.jpg",
+                    "caption": "Vessel master data and service status",
+                    "sort_order": 18
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-019.jpg",
+                    "caption": "Harbor master data",
+                    "sort_order": 19
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-020.jpg",
+                    "caption": "Boat crew roster and assignment status",
+                    "sort_order": 20
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-021.jpg",
+                    "caption": "Crew position and percentage settings",
+                    "sort_order": 21
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-022.jpg",
+                    "caption": "Crew attendance and sign history",
+                    "sort_order": 22
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-023.jpg",
+                    "caption": "Procurement request workflow",
+                    "sort_order": 23
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-024.jpg",
+                    "caption": "Procurement request details and requested items",
+                    "sort_order": 24
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-025.jpg",
+                    "caption": "Purchase order register",
+                    "sort_order": 25
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-026.jpg",
+                    "caption": "Purchase order editing form",
+                    "sort_order": 26
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-027.jpg",
+                    "caption": "Purchase order payment and fulfillment status",
+                    "sort_order": 27
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-028.jpg",
+                    "caption": "Printable purchase order details",
+                    "sort_order": 28
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-029.jpg",
+                    "caption": "Ordered item details across purchase orders",
+                    "sort_order": 29
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-030.jpg",
+                    "caption": "Warehouse master data",
+                    "sort_order": 30
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-031.jpg",
+                    "caption": "Warehouse stock inventory",
+                    "sort_order": 31
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-032.jpg",
+                    "caption": "Inventory item master data",
+                    "sort_order": 32
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-033.jpg",
+                    "caption": "Warehouse item request list",
+                    "sort_order": 33
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-034.jpg",
+                    "caption": "Warehouse item request details",
+                    "sort_order": 34
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-035.jpg",
+                    "caption": "Consolidated stock levels across warehouses",
+                    "sort_order": 35
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-036.jpg",
+                    "caption": "Warehouse stock movement history",
+                    "sort_order": 36
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-037.jpg",
+                    "caption": "Operational funding request register",
+                    "sort_order": 37
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-038.jpg",
+                    "caption": "Operational funding request creation form",
+                    "sort_order": 38
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-039.jpg",
+                    "caption": "Finance item and service price catalog",
+                    "sort_order": 39
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-040.jpg",
+                    "caption": "Supplier invoice and purchasing payment tracking",
+                    "sort_order": 40
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-041.jpg",
+                    "caption": "Client invoice and receivables tracking",
+                    "sort_order": 41
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-042.jpg",
+                    "caption": "Client invoice details and payment summary",
+                    "sort_order": 42
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-043.jpg",
+                    "caption": "Vessel maintenance and repair records",
+                    "sort_order": 43
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-044.jpg",
+                    "caption": "General application settings",
+                    "sort_order": 44
+                },
+                {
+                    "image_path": "projects/gallery/shipping-management-045.jpg",
+                    "caption": "Role-based access and permission settings",
+                    "sort_order": 45
+                }
+            ]
+        },
+        {
+            "name": "Manajemen Koperasi KAS",
+            "slug": "manajemen-koperasi-kas",
+            "company": "Koperasi KAS",
+            "role": "Full-Stack Developer",
+            "completed_at": null,
+            "short_description": "A cooperative credit management system that tracks member applications, funding limits, document verification, approvals, insurance, custody, collections, financial activity, and branch transfers.",
+            "description": [
+                "Built an operational dashboard that summarizes credit applications, funding limits, document status, and monthly trends.",
+                "Developed workflows for member submissions, document verification, insurance, custody, collections, and credit approval stages.",
+                "Added timeline views and status tracking so teams can monitor each application from submission through disbursement.",
+                "Implemented user, role, branch, funding bank, and application configuration for controlled day-to-day operations."
+            ],
+            "technology_stack": [
+                "CodeIgniter",
+                "PHP",
+                "MySQL",
+                "Bootstrap",
+                "JavaScript"
+            ],
+            "thumbnail_path": "projects/thumbnails/45zNM5SuHS2wOqyoqqlywHDDNr9uLxI5fLK54Qwg.webp",
+            "demo_url": null,
+            "github_url": null,
+            "is_featured": 0,
+            "is_published": 1,
+            "sort_order": 4,
+            "images": [
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-001.jpg",
+                    "caption": "KAS cooperative management sign-in page",
+                    "sort_order": 1
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-002.jpg",
+                    "caption": "Public credit simulation form",
+                    "sort_order": 2
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-003.jpg",
+                    "caption": "Operational dashboard with application and financing metrics",
+                    "sort_order": 3
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-004.jpg",
+                    "caption": "Private task management",
+                    "sort_order": 4
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-005.jpg",
+                    "caption": "Private notes management",
+                    "sort_order": 5
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-006.jpg",
+                    "caption": "Internal messaging inbox",
+                    "sort_order": 6
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-007.jpg",
+                    "caption": "Team activity timeline and document sharing",
+                    "sort_order": 7
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-008.jpg",
+                    "caption": "New credit application pipeline",
+                    "sort_order": 8
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-009.jpg",
+                    "caption": "Prospective debtor credit simulation details",
+                    "sort_order": 9
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-010.jpg",
+                    "caption": "Debtor document checklist and upload status",
+                    "sort_order": 10
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-011.jpg",
+                    "caption": "Debtor identity, address, and employment data",
+                    "sort_order": 11
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-012.jpg",
+                    "caption": "Projected credit agreement documents",
+                    "sort_order": 12
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-013.jpg",
+                    "caption": "Credit agreement and financing details",
+                    "sort_order": 13
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-014.jpg",
+                    "caption": "Credit application approval timeline",
+                    "sort_order": 14
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-015.jpg",
+                    "caption": "Debtor pipeline and application status",
+                    "sort_order": 15
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-016.jpg",
+                    "caption": "Debtor financing budget and approval status",
+                    "sort_order": 16
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-017.jpg",
+                    "caption": "Debtor disbursement and flagging workflow",
+                    "sort_order": 17
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-018.jpg",
+                    "caption": "Debtor account mutation register",
+                    "sort_order": 18
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-019.jpg",
+                    "caption": "Cooperative team member management",
+                    "sort_order": 19
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-020.jpg",
+                    "caption": "Branch leader assignments",
+                    "sort_order": 20
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-021.jpg",
+                    "caption": "Team leader member assignment dialog",
+                    "sort_order": 21
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-022.jpg",
+                    "caption": "General application and branding settings",
+                    "sort_order": 22
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-023.jpg",
+                    "caption": "Credit simulation document template settings",
+                    "sort_order": 23
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-kas-024.jpg",
+                    "caption": "New credit application form",
+                    "sort_order": 24
+                }
+            ]
+        },
+        {
+            "name": "Manajemen Koperasi AMS",
+            "slug": "manajemen-koperasi-ams",
+            "company": "Asia Madani Sejahtera",
+            "role": "Full-Stack Developer",
+            "completed_at": null,
+            "short_description": "A cooperative credit management platform for high-volume member applications, financing limits, document workflows, approvals, collections, insurance, custody, and operational reporting.",
+            "description": [
+                "Created a centralized dashboard for monitoring application volume, approved financing, successful mutations, document completeness, and monthly performance.",
+                "Implemented detailed member application records with credit, insurance, custody, collection, and disbursement workflows.",
+                "Built status timelines and assignment views to help operational teams coordinate reviews and approvals.",
+                "Added reporting, configuration, and role management features to support scalable cooperative operations."
+            ],
+            "technology_stack": [
+                "CodeIgniter",
+                "PHP",
+                "MySQL",
+                "Bootstrap",
+                "JavaScript"
+            ],
+            "thumbnail_path": "projects/thumbnails/8TNqzV3hRRCucxOXx43fEOOeCRqUUD1zjuRTXtxD.webp",
+            "demo_url": null,
+            "github_url": null,
+            "is_featured": 0,
+            "is_published": 1,
+            "sort_order": 5,
+            "images": [
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-001.jpg",
+                    "caption": "AMS cooperative management sign-in page",
+                    "sort_order": 1
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-002.jpg",
+                    "caption": "Public credit simulation form",
+                    "sort_order": 2
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-003.jpg",
+                    "caption": "Operational dashboard with debtor and financing metrics",
+                    "sort_order": 3
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-004.jpg",
+                    "caption": "Private task management",
+                    "sort_order": 4
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-005.jpg",
+                    "caption": "Private notes management",
+                    "sort_order": 5
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-006.jpg",
+                    "caption": "Internal messaging inbox",
+                    "sort_order": 6
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-007.jpg",
+                    "caption": "Team activity timeline and document sharing",
+                    "sort_order": 7
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-008.jpg",
+                    "caption": "New debtor application pipeline",
+                    "sort_order": 8
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-009.jpg",
+                    "caption": "New debtor application form",
+                    "sort_order": 9
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-010.jpg",
+                    "caption": "Prospective debtor credit simulation details",
+                    "sort_order": 10
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-011.jpg",
+                    "caption": "Debtor document checklist and upload status",
+                    "sort_order": 11
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-012.jpg",
+                    "caption": "Debtor identity and residential data",
+                    "sort_order": 12
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-013.jpg",
+                    "caption": "Projected credit agreement documents",
+                    "sort_order": 13
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-014.jpg",
+                    "caption": "Credit agreement and financing details",
+                    "sort_order": 14
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-015.jpg",
+                    "caption": "Credit application approval timeline",
+                    "sort_order": 15
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-016.jpg",
+                    "caption": "Credit agreement register",
+                    "sort_order": 16
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-017.jpg",
+                    "caption": "Debtor pipeline and application status",
+                    "sort_order": 17
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-018.jpg",
+                    "caption": "Debtor financing budget and approval status",
+                    "sort_order": 18
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-019.jpg",
+                    "caption": "Debtor disbursement and open-flagging workflow",
+                    "sort_order": 19
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-020.jpg",
+                    "caption": "Open-flagging verification and account mutation actions",
+                    "sort_order": 20
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-021.jpg",
+                    "caption": "Debtor account mutation register",
+                    "sort_order": 21
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-022.jpg",
+                    "caption": "Printable account mutation recap",
+                    "sort_order": 22
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-023.jpg",
+                    "caption": "Account mutation details for an individual debtor",
+                    "sort_order": 23
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-024.jpg",
+                    "caption": "Cooperative team member management",
+                    "sort_order": 24
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-025.jpg",
+                    "caption": "Team member profile details",
+                    "sort_order": 25
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-026.jpg",
+                    "caption": "Branch leader assignments",
+                    "sort_order": 26
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-027.jpg",
+                    "caption": "Team leader member assignment dialog",
+                    "sort_order": 27
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-028.jpg",
+                    "caption": "General application and branding settings",
+                    "sort_order": 28
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-029.jpg",
+                    "caption": "Role-based access and permission settings",
+                    "sort_order": 29
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-030.jpg",
+                    "caption": "Credit application lead status settings",
+                    "sort_order": 30
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-031.jpg",
+                    "caption": "Credit document template management",
+                    "sort_order": 31
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-032.jpg",
+                    "caption": "Payment office bank settings",
+                    "sort_order": 32
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-033.jpg",
+                    "caption": "Funding bank and rate settings",
+                    "sort_order": 33
+                },
+                {
+                    "image_path": "projects/gallery/manajemen-koperasi-ams-034.jpg",
+                    "caption": "Credit product and rate configuration",
+                    "sort_order": 34
+                }
+            ]
+        }
+    ],
+    "social_links": [
+        {
+            "platform": "LinkedIn",
+            "label": "ilhamramadhqn",
+            "url": "https://www.linkedin.com/in/ilhamramadhqn",
+            "sort_order": 1,
+            "is_published": 1
+        },
+        {
+            "platform": "GitHub",
+            "label": "ilhamramadhqn",
+            "url": "https://github.com/ilhamramadhqn",
+            "sort_order": 2,
+            "is_published": 1
+        }
+    ],
+    "settings": [
+        {
+            "key": "contact_recipient_email",
+            "value": "ilhamramadhqn@gmail.com",
+            "type": "text",
+            "group": "general"
+        },
+        {
+            "key": "footer_note",
+            "value": "Designed and built with Laravel.",
+            "type": "text",
+            "group": "general"
+        },
+        {
+            "key": "resume_pdf_path",
+            "value": "resume/ilham-ramadhan-cv.pdf",
+            "type": "file",
+            "group": "resume"
+        },
+        {
+            "key": "site_initials",
+            "value": "IR",
+            "type": "text",
+            "group": "general"
+        },
+        {
+            "key": "site_name",
+            "value": "Ilham Ramadhan",
+            "type": "text",
+            "group": "general"
+        },
+        {
+            "key": "site_tagline",
+            "value": "Building dependable web products that turn complex operational needs into clear, useful experiences.",
+            "type": "text",
+            "group": "general"
+        }
+    ]
+}

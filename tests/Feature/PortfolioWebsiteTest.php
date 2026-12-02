@@ -143,6 +143,7 @@ class PortfolioWebsiteTest extends TestCase
     {
         $admin = User::query()->where('is_admin', true)->firstOrFail();
         $project = $this->project();
+        $project->images()->delete();
         $images = collect([
             ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/one.webp', 'sort_order' => 1]),
             ProjectImage::query()->create(['project_id' => $project->id, 'image_path' => 'projects/gallery/two.webp', 'sort_order' => 2]),

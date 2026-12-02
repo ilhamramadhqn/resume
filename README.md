@@ -1,6 +1,6 @@
 # Ilham Ramadhan — Resume & Portfolio
 
-A database-driven personal resume, CV, and portfolio website built with Laravel 12, MySQL, Blade, Tailwind CSS 4, and Vite. Public content is seeded from `resources/documents/CV-Ilham-Ramadhan.pdf` and can be maintained through the protected admin panel.
+A database-driven personal resume, CV, and portfolio website built with Laravel 12, MySQL, Blade, Tailwind CSS 4, and Vite. The current public content and media are bundled as a reproducible seed and can be maintained through the protected admin panel.
 
 ## Features
 
@@ -12,6 +12,7 @@ A database-driven personal resume, CV, and portfolio website built with Laravel 
 - CRUD workflows with Form Request validation
 - Interactive crop workflow for every admin image upload, using the same 4:5 or 16:10 ratio as the public website
 - Drag-and-drop display ordering for admin content tables, portfolio cards, and project gallery screenshots
+- Reproducible database and public-media snapshot for fresh installations
 - Replaceable downloadable Resume PDF
 - Contact Mailable using the configured Laravel mail driver
 - Feature tests for public pages, contact, download, authentication, authorization, and CRUD
@@ -51,6 +52,8 @@ ADMIN_PASSWORD=ChangeMe123!
 ```
 
 Set a strong, unique password before a public deployment. Running the seeder again updates the seeded admin password from these environment values.
+
+`DatabaseSeeder` restores the content snapshot from `database/seeders/data/portfolio-content.json` and copies its bundled media from `database/seeders/assets/public` to `storage/app/public`. It can be run again without duplicating records; project gallery rows are rebuilt in their saved order.
 
 ## Content management
 
