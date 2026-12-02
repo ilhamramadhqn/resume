@@ -71,14 +71,29 @@
     </div>
 </section>
 
-<section class="divider-soft surface-tint border-y py-14 sm:py-20">
-    <div class="container-site grid gap-14 lg:grid-cols-[.75fr_1.25fr]">
-        <div class="reveal"><p class="eyebrow">Experience</p><h2 class="section-title">From ideas to stable production systems.</h2><p class="mt-6 max-w-md leading-8 text-muted">I work across the product lifecycle—from understanding business requirements and structuring data to implementation, testing, deployment, and maintenance.</p><a href="{{ route('experience') }}" class="btn-secondary mt-8">Full experience <span>↗</span></a></div>
-        <div class="divide-y divide-subtle border-y border-subtle">
+<section id="experience" class="divider-soft surface-tint border-y py-14 sm:py-20">
+    <div class="container-site grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-14">
+        <div class="reveal">
+            <p class="eyebrow">Experience</p>
+            <h2 class="section-title">From ideas to stable production systems.</h2>
+            <p class="mt-5 max-w-md leading-7 text-muted sm:mt-6 sm:leading-8">I work across the product lifecycle—from understanding business requirements and structuring data to implementation, testing, deployment, and maintenance.</p>
+            <a href="{{ route('experience') }}" class="btn-secondary mt-7 w-full sm:mt-8 sm:w-auto">Full experience <span>↗</span></a>
+        </div>
+        <div class="home-experience-list">
             @foreach($latestExperiences as $experience)
-                <article class="-mx-4 grid gap-3 rounded-2xl px-4 py-7 transition tint-hover sm:grid-cols-[1fr_auto] sm:items-start reveal">
-                    <div><p class="text-xs font-bold uppercase tracking-[.16em] text-accent">{{ $experience->company }}</p><h3 class="mt-2 text-xl font-black tracking-tight">{{ $experience->position }}</h3><p class="mt-2 text-sm text-muted">{{ $experience->employment_type }} · {{ $experience->location }}</p></div>
-                    <p class="text-sm font-semibold text-muted">{{ $experience->start_date->format('M Y') }} — {{ $experience->is_current ? 'Present' : $experience->end_date?->format('M Y') }}</p>
+                <article class="home-experience-entry tint-hover reveal">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold uppercase tracking-[.16em] text-accent">{{ $experience->company }}</p>
+                        <h3 class="mt-2 break-words text-xl font-black leading-snug tracking-tight">{{ $experience->position }}</h3>
+                        <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+                            @if($experience->employment_type)<span>{{ $experience->employment_type }}</span>@endif
+                            @if($experience->employment_type && $experience->location)<span aria-hidden="true">·</span>@endif
+                            @if($experience->location)<span class="break-words">{{ $experience->location }}</span>@endif
+                        </div>
+                    </div>
+                    <time class="home-experience-period" datetime="{{ $experience->start_date->format('Y-m') }}">
+                        {{ $experience->start_date->format('M Y') }} — {{ $experience->is_current ? 'Present' : $experience->end_date?->format('M Y') }}
+                    </time>
                 </article>
             @endforeach
         </div>

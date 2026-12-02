@@ -230,6 +230,8 @@
     }
 
     .site body {
+        min-width: 0;
+        overflow-x: clip;
         background:
             radial-gradient(58rem 40rem at 88% -12%, var(--page-glow-a), transparent 62%),
             radial-gradient(46rem 34rem at 2% 6%, var(--page-glow-b), transparent 60%),
@@ -347,6 +349,64 @@
     .site .admin-sidebar { background: color-mix(in srgb, var(--page) 82%, transparent); border-color: var(--line); backdrop-filter: blur(20px) saturate(150%); }
     .site .tint-hover { @apply transition duration-300; }
     .site .tint-hover:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    .site .home-experience-list {
+        display: grid;
+        gap: .75rem;
+        min-width: 0;
+    }
+    .site .home-experience-entry {
+        min-width: 0;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+    }
+    .site .home-experience-period {
+        display: inline-flex;
+        width: fit-content;
+        margin-top: 1rem;
+        padding: .5rem .75rem;
+        border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: .75rem;
+        font-weight: 700;
+        line-height: 1.25rem;
+        white-space: normal;
+    }
+
+    @media (min-width: 640px) {
+        .site .home-experience-list {
+            display: block;
+            border-block: 1px solid var(--line);
+        }
+        .site .home-experience-entry {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: start;
+            gap: 1.25rem;
+            margin-inline: -1rem;
+            padding: 1.75rem 1rem;
+            border: 0;
+            border-radius: 1rem;
+            background: transparent;
+            box-shadow: none;
+        }
+        .site .home-experience-entry + .home-experience-entry {
+            border-top: 1px solid var(--line);
+        }
+        .site .home-experience-period {
+            margin-top: 0;
+            padding: .125rem 0;
+            border-color: transparent;
+            background: transparent;
+            color: var(--muted);
+            font-size: .875rem;
+            white-space: nowrap;
+        }
+    }
 
     /* Theme switch shows the mode it will switch TO. */
     .site [data-icon-to-light] { display: none; }
