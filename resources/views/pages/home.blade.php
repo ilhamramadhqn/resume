@@ -5,7 +5,7 @@
 @section('description', $profile?->seo_description ?? '')
 
 @section('content')
-<section class="container-site relative overflow-hidden pb-12 pt-10 sm:pt-12 lg:min-h-[calc(100vh-72px)] lg:py-16">
+<section class="container-site relative overflow-hidden pb-8 pt-10 sm:pb-10 sm:pt-12 lg:py-14">
     <div class="pointer-events-none absolute -right-40 top-0 size-[32rem] rounded-full bg-accent/8 blur-[120px]"></div>
     <div class="grid items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
         <div class="relative z-10 reveal">
@@ -46,8 +46,7 @@
         </div>
     </div>
 </section>
-
-<section class="container-site py-4 sm:py-6" aria-label="Career highlights">
+<section class="container-site py-1 sm:py-1" aria-label="Career highlights">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach($homeStats as $index => $stat)
             <div class="stat-card surface surface-hover reveal rounded-3xl p-6 sm:p-7" style="--stat-delay: {{ $index * 90 }}ms">
