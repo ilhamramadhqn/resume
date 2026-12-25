@@ -1,0 +1,136 @@
+[
+    {
+        "name": "Latela Office",
+        "slug": "latela-office",
+        "company": "Latela Hijab",
+        "short_description": "An internal operations system for managing suppliers, warehouse inventory, purchasing requests, production, and invoicing.",
+        "description": [
+            "Centralizes supplier, agent, employee, and warehouse records in a shared workspace.",
+            "Tracks items, stock movements, physical inventory checks, purchase requests, and production workflows.",
+            "Brings incoming invoices, outgoing invoices, and expense reports together for the operations team."
+        ],
+        "technology_stack": ["CodeIgniter", "PHP", "JavaScript"],
+        "is_published": true,
+        "sort_order": 6,
+        "cover": "01-dashboard",
+        "gallery": {
+            "01-dashboard": "Operations dashboard with supplier and vendor totals",
+            "02-leads": "Lead directory with filters and a Kanban view",
+            "03-agen": "Agent directory with contact and account ownership fields",
+            "04-employee": "Employee directory with position and payroll tabs",
+            "05-vendors": "Supplier directory with vendor categories and payment terms",
+            "06-e-commerce-stocks": "Marketplace stock overview organized by sales platform",
+            "07-warehouse": "Warehouse directory with locations and assigned contacts",
+            "08-items": "Inventory catalog with item codes, categories, and stock units",
+            "09-stockiest": "Inventory requests with tabs for stock receipts, issues, and transfers",
+            "10-opname": "Physical stock checks and count history by warehouse",
+            "11-pb-process-order": "Purchase request queue with approvals and purchase order tabs",
+            "12-production": "Fabric cutting production queue with warehouse and vendor fields",
+            "13-ots": "OTS register showing due dates, amounts, and payment status fields",
+            "14-invoices-in": "Incoming purchase invoices with payment and balance filters",
+            "15-invoices-out": "Outgoing invoices organized by client and billing period",
+            "16-expenses": "Expense register with category, date, and tax fields",
+            "17-income-vs-expenses": "Monthly chart comparing income and expenses",
+            "18-team-members": "Team directory with job titles and application roles",
+            "19-settings": "General application settings for branding, language, and date formats"
+        }
+    },
+    {
+        "name": "Latela PMO",
+        "slug": "latela-pmo",
+        "company": "Latela Hijab",
+        "short_description": "A project management workspace for tracking delivery, assignments, milestones, and team time.",
+        "description": [
+            "Provides an overview of project progress, task status, and team capacity.",
+            "Supports task lists and Kanban boards for planning and following day-to-day work.",
+            "Includes project milestones, timesheets, daily time cards, leave approvals, and client records."
+        ],
+        "technology_stack": ["CodeIgniter", "PHP", "JavaScript"],
+        "is_published": true,
+        "sort_order": 7,
+        "cover": "01-dashboard",
+        "gallery": {
+            "01-dashboard": "PMO dashboard with project progress, task breakdown, and team activity",
+            "02-projects": "Project register with deadline, progress, status, and division columns",
+            "03-project-overview": "Project overview with progress, task distribution, and recent activity",
+            "04-project-task-list": "Project task list with assignees, due dates, and status filters",
+            "05-project-kanban": "Project Kanban board grouping tasks by status",
+            "06-milestones": "Project milestone view with due dates and progress tracking",
+            "07-task-list": "Cross-project task list with filters for ownership, priority, and deadline",
+            "08-task-kanban": "Cross-project Kanban board with columns from To Do to Closed",
+            "09-timesheets": "Timesheet details filtered by date, project, client, and team member",
+            "10-time-cards": "Daily time cards showing clock-in and clock-out fields",
+            "11-leave": "Leave requests with pending approvals and an application history",
+            "12-clients": "Client overview showing contacts and project activity"
+        }
+    },
+    {
+        "name": "Latela E-commerce",
+        "slug": "latela-ecommerce",
+        "company": "Latela Hijab",
+        "short_description": "An online modest fashion store with product collections, a shopping cart, checkout, and a store administration panel.",
+        "description": [
+            "Connects product discovery, collections, and product detail pages with the shopping cart and shipping checkout.",
+            "Provides separate customer and staff sign-in screens.",
+            "Gives store staff a dashboard for orders, customers, catalog, inventory, website settings, and access management."
+        ],
+        "technology_stack": ["Laravel", "PHP", "Tailwind CSS", "JavaScript"],
+        "is_published": true,
+        "sort_order": 8,
+        "cover": "01-beranda",
+        "gallery": {
+            "01-beranda": "Storefront homepage introducing Latela’s modest fashion collection",
+            "02-belanja": "Shop catalog with product cards and browsing filters",
+            "03-koleksi": "Collection landing page introducing Latela’s curated ranges",
+            "04-koleksi-hijab-segi-empat": "Square hijab collection with category-specific product listings",
+            "05-detail-produk": "Product detail page with photos, price, and purchase options",
+            "06-keranjang": "Shopping cart with quantities, selected products, and subtotal",
+            "07-login-pelanggan": "Customer sign-in page for store accounts",
+            "08-login-admin": "Staff sign-in page for the store management panel",
+            "09-dashboard-admin": "Store dashboard with order, customer, and inventory metrics",
+            "10-pesanan": "Order management with payment, shipping, and fulfillment filters",
+            "11-pelanggan": "Customer management table with account and order history fields",
+            "12-master-kategori": "Category management page for organizing the product catalog",
+            "13-master-produk": "Product administration with catalog, pricing, and stock controls",
+            "14-master-stok": "Stock administration with variants, availability, and stock import tools",
+            "15-pengaturan-website": "Store settings with branding, contact, homepage, and shipping tabs",
+            "16-pengguna-admin": "Staff account management with roles and account status",
+            "17-role-permission": "Role and permission settings for staff access",
+            "18-checkout": "Shipping checkout with recipient details and order summary"
+        }
+    },
+    {
+        "name": "Latela Finance",
+        "slug": "latela-finance",
+        "company": "Latela Hijab",
+        "short_description": "A finance and accounting workspace for invoices, banking, income, expenses, and financial reporting.",
+        "description": [
+            "Consolidates customer, vendor, product, and service records for finance operations.",
+            "Supports invoicing, revenue tracking, bills, payments, bank accounts, and transfers.",
+            "Includes a chart of accounts, journal entries, balance sheet, trial balance, and budget planning."
+        ],
+        "technology_stack": ["Laravel", "PHP", "Tailwind CSS", "JavaScript"],
+        "is_published": true,
+        "sort_order": 9,
+        "cover": "02-dashboard",
+        "gallery": {
+            "01-login": "Sign-in page for the finance and accounting workspace",
+            "02-dashboard": "Finance dashboard with cash flow, account balances, and income and expense summaries",
+            "03-product-services": "Product and service catalog with prices, tax, and quantity fields",
+            "05-customer": "Customer directory with balances and account management actions",
+            "06-vendor": "Vendor directory with contact and balance fields",
+            "07-bank-account": "Bank account register with current balance and branch columns",
+            "08-bank-transfer": "Bank transfer register with source and destination account filters",
+            "09-invoice": "Invoice register with date, customer, and payment status filters",
+            "10-invoice-detail": "Invoice detail with line items, tax breakdown, and export controls",
+            "11-revenue": "Revenue register with date, account, customer, and category filters",
+            "12-bills": "Bill register with vendor, due date, amount, and status fields",
+            "13-payments": "Payment register with account, vendor, and receipt fields",
+            "14-chart-of-accounts": "Chart of accounts grouped by accounting category",
+            "15-journal": "Journal entry register with posting dates and amounts",
+            "16-balance-sheet": "Balance sheet with summaries for assets, liabilities, and equity",
+            "17-trial-balance": "Trial balance report comparing debit and credit totals for a selected period",
+            "18-budget-planner": "Budget planner with budget periods and date ranges"
+        }
+    }
+]

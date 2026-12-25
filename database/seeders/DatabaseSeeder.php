@@ -8,6 +8,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(PortfolioContentSeeder::class);
+        $this->call([
+            PortfolioContentSeeder::class,
+            LatelaProjectsSeeder::class,
+        ]);
     }
 }
