@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Models\Setting;
 use App\Models\User;
+use Database\Seeders\LatelaProjectsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -31,6 +32,29 @@ class PortfolioWebsiteTest extends TestCase
 
         $project = $this->project();
         $this->get(route('portfolio.show', $project))->assertOk()->assertSee($project->name);
+    }
+
+    public function test_latela_gallery_seed_replaces_old_seed_images_and_keeps_admin_uploads(): void
+    {
+        $project = Project::query()->where('slug', 'latela-office')->firstOrFail();
+        $project->update(['short_description' => 'Edited through the portfolio admin.']);
+        $oldImage = $project->images()->create([
+            'image_path' => 'projects/gallery/latela-office/old-seed.webp',
+            'caption' => 'Old seed image',
+        ]);
+        $adminImage = $project->images()->create([
+            'image_path' => 'projects/gallery/admin-upload.webp',
+            'caption' => 'Admin upload',
+        ]);
+
+        $this->seed(LatelaProjectsSeeder::class);
+        $images = $project->images()->pluck('id')->all();
+        $this->seed(LatelaProjectsSeeder::class);
+
+        $this->assertSame($images, $project->images()->pluck('id')->all());
+        $this->assertModelMissing($oldImage);
+        $this->assertModelExists($adminImage);
+        $this->assertSame('Edited through the portfolio admin.', $project->refresh()->short_description);
     }
 
     public function test_experience_page_clearly_distinguishes_role_types_and_periods(): void
